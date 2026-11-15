@@ -3,8 +3,25 @@
 // Provides authentic Web Vibration API haptics + ProMotion feedback
 // =========================================================
 
+let hasUserInteracted = false;
+
+if (typeof window !== 'undefined') {
+  const markInteracted = () => {
+    hasUserInteracted = true;
+    window.removeEventListener('pointerdown', markInteracted);
+    window.removeEventListener('keydown', markInteracted);
+  };
+  window.addEventListener('pointerdown', markInteracted, { passive: true });
+  window.addEventListener('keydown', markInteracted, { passive: true });
+}
+
 export const triggerHaptic = (type = 'light') => {
-  if (typeof window === 'undefined' || !window.navigator || !window.navigator.vibrate) {
+  if (
+    !hasUserInteracted ||
+    typeof window === 'undefined' ||
+    !window.navigator ||
+    !window.navigator.vibrate
+  ) {
     return;
   }
   try {

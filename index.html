@@ -5,20 +5,41 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/icon.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/icon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Odyssey 2027 | The Big Fix | The Next School Karachi</title>
+
+    <!-- Cleanly Purge Any Legacy Workbox / PWA Service Worker & Caches -->
+    <script>
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (registrations) {
+            for (var i = 0; i < registrations.length; i++) {
+              registrations[i].unregister();
+            }
+          });
+        }
+        if ('caches' in window) {
+          caches.keys().then(function (names) {
+            for (var j = 0; j < names.length; j++) {
+              caches.delete(names[j]);
+            }
+          });
+        }
+      } catch (e) {}
+    </script>
     <meta name="description" content="Odyssey 2027: The Big Fix at The Next School, Karachi. Big Problems. Bold Solutions. Exploring how STEAM transforms everyday problems into meaningful solutions." />
     <meta name="keywords" content="Science Fair Karachi, The Big Fix, The Next School, STEM Education Pakistan, Odyssey 2027, Student Exhibition, Robotics, Art and Science" />
     <meta name="author" content="The Next School" />
     <meta name="theme-color" content="#05070A" />
 
-    <!-- Google Fonts: Instrument Serif (Display), DM Sans (Body), Space Grotesk (Mono/Tech) -->
+    <!-- Google Fonts: Instrument Serif, DM Sans, Space Grotesk, Inter Tight, Syne -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter+Tight:ital,wght@0,300..900;1,300..900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
-    <!-- Bootstrap Icons -->
+    <!-- Bootstrap Icons (Dual-CDN: Cloudflare cdnjs primary + jsdelivr fallback) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" integrity="sha512-dPXYcDub/aeb08c63jKG/7SvnTXK0UT3gT569S1oMWPmVyanT2jyp/839W+8QRg390Urnw9ZX1KNuwffwlHKRg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
 
     <!-- Original Tailwind CDN and Exact Theme Config -->

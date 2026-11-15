@@ -3,8 +3,9 @@
    Reverted exactly to the high-impact visual design of index.html
    ========================================================= */
 
-/* Fonts are loaded via Google Fonts link in index.html:
-   Inter Tight (sans), Syne (display), Space Grotesk (mono) */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter+Tight:ital,wght@0,300..900;1,300..900&family=Syne:wght@700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css');
 
 /* =========================================================
    iOS 120 FPS PROMOTION PHYSICS & MICRO-INTERACTIONS
