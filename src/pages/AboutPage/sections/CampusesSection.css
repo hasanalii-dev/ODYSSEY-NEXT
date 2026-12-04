@@ -1,0 +1,196 @@
+/* =========================================================
+   CAMPUSES SECTION (About Page)
+   - Pure Obsidian Black Frosted Glass Cards (#000000)
+   - Multi-stop overhead specular dark glass pills (no glowing dot, no single-color low-opacity fills)
+   ========================================================= */
+
+.campuses-section-root {
+  position: relative;
+  background-color: #05070A;
+  padding: clamp(4.5rem, 8vw, 7rem) 1.5rem;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 10;
+}
+
+.campuses-ambient-glow {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(500px, 70vw, 1000px);
+  height: clamp(300px, 42vh, 520px);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 50%,
+    rgba(255, 255, 255, 0.025) 0%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.campuses-container {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.campuses-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(2.75rem, 5vw, 4rem);
+}
+
+.campuses-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.44rem 1.25rem;
+  border-radius: 9999px;
+  margin-bottom: 1.4rem;
+}
+
+.campuses-eyebrow-text {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.campuses-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+  text-transform: uppercase;
+}
+
+.campuses-title-accent {
+  font-style: italic;
+  background: linear-gradient(180deg, #67e8f9 0%, #1494B4 55%, #0e7490 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  padding-right: 0.08em;
+}
+
+.campuses-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-weight: 400;
+  color: #cbd5e1;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.campuses-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .campuses-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.campus-card {
+  position: relative;
+  border-radius: 22px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(255, 255, 255, 0.24);
+  padding: clamp(1.75rem, 2.5vw, 2.35rem);
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition:
+    transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.campus-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.28);
+  border-top-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.campus-card-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.campus-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.campus-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f8fafc;
+  font-size: 1.15rem;
+}
+
+.campus-tag-pill {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.34rem 0.9rem;
+  border-radius: 9999px;
+  color: #f8fafc;
+}
+
+.campus-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campus-card-name {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.8rem, 2.5vw, 2.2rem);
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.campus-card-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.campus-card-city i {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}

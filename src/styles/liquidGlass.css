@@ -1,0 +1,244 @@
+/* =========================================================
+   UNIFIED LIQUID GLASS ARCHITECTURE (ZERO-LAG + TRUE REFRACTION)
+   - High-value focal & floating elements get real 4-layer SVG Liquid Glass
+     (Transmission + Diffusion + #liquid-lens / #liquid-lens-bar + Specular Lighting)
+   - High-frequency scrolling grid pills use fast, zero-readback CSS dark specular glass
+   ========================================================= */
+
+/* === 1. SCROLLING GRID PILLS (FAST PURE CSS SPECULAR GLASS, ZERO GPU LAG) === */
+.philosophy-eyebrow,
+.philosophy-tag-pill,
+.philosophy-welcome-badge,
+.overview-eyebrow-pill,
+.overview-part-pill,
+.highlights-count-pill,
+.mobile-num-pill,
+.participation-eyebrow,
+.participation-badge-pill,
+.participation-footer-pill,
+.about-hero-badge-pill,
+.about-overview-pill,
+.the-big-fix-badge-pill,
+.event-parts-pill,
+.event-part-num-badge,
+.welcome-outro-pill,
+.events-eyebrow-pill,
+.events-jump-pill,
+.event-flow-pill,
+.event-flow-theme-badge,
+.directory-icon-pill,
+.gallery-eyebrow-pill,
+.gallery-year-pill,
+.gallery-filter-pill,
+.gallery-cat-badge,
+.app-eyebrow-pill,
+.app-portal-tab-pill,
+.app-portal-badge,
+.sponsor-eyebrow-pill,
+.campuses-eyebrow-pill,
+.campus-tag-pill,
+.theme-kv-eyebrow,
+.theme-kv-edition-pill,
+.theme-kv-link-btn,
+.gallery-media-pill,
+.footer-heading-pill,
+.footer-contact-icon,
+.footer-school-badge-inner {
+  background: color-mix(in oklab, var(--glass-card) 58%, transparent);
+  backdrop-filter: none;
+  border: 0;
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 48%, transparent),
+    inset -1px -1px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 22%, transparent),
+    inset 0 0 14px color-mix(in oklab, var(--glass-ink-foreground) 8%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 14%, transparent),
+    0 10px 24px -12px color-mix(in oklab, var(--glass-ink) 75%, transparent);
+}
+
+/* Active state for interactive filter / tab pills */
+.gallery-year-pill.active,
+.gallery-filter-pill.active,
+.gallery-media-pill.active,
+.app-portal-tab-pill.active {
+  background: color-mix(in oklab, var(--glass-ink-foreground) 18%, var(--glass-ink));
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 68%, transparent),
+    inset -1px -1px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 30%, transparent),
+    inset 0 0 18px color-mix(in oklab, var(--glass-ink-foreground) 10%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 28%, transparent),
+    0 14px 30px -12px color-mix(in oklab, var(--glass-ink) 88%, transparent);
+}
+
+/* Tactile press feedback on interactive section pills */
+.events-jump-pill,
+.gallery-year-pill,
+.gallery-filter-pill,
+.gallery-media-pill,
+.app-portal-tab-pill,
+.directory-icon-pill,
+.theme-kv-link-btn {
+  transition-property: transform, background-color, color, opacity, box-shadow;
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.events-jump-pill:active,
+.gallery-year-pill:active,
+.gallery-filter-pill:active,
+.gallery-media-pill:active,
+.app-portal-tab-pill:active,
+.directory-icon-pill:active,
+.theme-kv-link-btn:active {
+  transform: scale(0.94);
+  transition-duration: 120ms;
+}
+
+/* === 2. NORMAL LIQUID GLASS: DOCK, HERO PILLS/BUTTONS & GALLERY BADGES === */
+.macos-dock-tray {
+  background: color-mix(in oklab, color-mix(in oklab, var(--glass-card) 94%, var(--glass-ink)) 62%, transparent);
+  backdrop-filter: blur(60px) saturate(200%) brightness(1.05);
+  border: 0;
+  box-shadow:
+    inset 0 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 50%, transparent),
+    inset 0 -1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 22%, transparent),
+    inset 1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 30%, transparent),
+    inset -1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 18%, transparent),
+    inset 0 0 18px color-mix(in oklab, var(--glass-ink-foreground) 8%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 14%, transparent),
+    0 20px 50px -16px color-mix(in oklab, var(--glass-ink) 80%, transparent);
+}
+
+.hero-eyebrow-pill,
+.hero-btn-secondary,
+.gallery-zoom-pill,
+.theme-kv-zoom-pill,
+.gallery-video-duration,
+.gallery-video-play-btn {
+  background: color-mix(in oklab, var(--glass-card) 44%, transparent);
+  backdrop-filter: blur(5px) saturate(180%) brightness(1.06);
+  border: 0;
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 52%, transparent),
+    inset -1px -1px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 24%, transparent),
+    inset 0 0 16px color-mix(in oklab, var(--glass-ink-foreground) 10%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 14%, transparent),
+    0 12px 30px -16px color-mix(in oklab, var(--glass-ink) 75%, transparent);
+}
+
+/* === 3. DARK LIQUID GLASS (DYNAMIC ISLAND NAVBAR, HAMBURGER MENU & BUTTONS, HERO WIDGETS, IMAGE TEXT) === */
+.dynamic-island-nav {
+  background: color-mix(in oklab, var(--glass-dark-ink) 56%, transparent);
+  backdrop-filter: blur(6px) saturate(180%) brightness(0.68) contrast(1.12);
+  border: 0;
+  box-shadow:
+    inset 0 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 76%, transparent),
+    inset 0 -1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 32%, transparent),
+    inset 1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 46%, transparent),
+    inset -1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 26%, transparent),
+    inset 0 1px 10px color-mix(in oklab, var(--glass-ink-foreground) 22%, transparent),
+    inset 0 0 22px 1px color-mix(in oklab, var(--glass-ink-foreground) 16%, transparent),
+    0 14px 32px -12px rgba(0, 0, 0, 0.85);
+}
+
+#mobile-menu .menu-card {
+  background: color-mix(in oklab, var(--glass-dark-ink) 56%, transparent);
+  backdrop-filter: blur(6px) saturate(180%) brightness(0.68) contrast(1.12);
+  border: 0;
+  box-shadow:
+    inset 0 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 76%, transparent),
+    inset 1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 46%, transparent),
+    inset -1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 26%, transparent),
+    inset 0 1px 14px color-mix(in oklab, var(--glass-ink-foreground) 22%, transparent),
+    inset 0 0 28px 1px color-mix(in oklab, var(--glass-ink-foreground) 16%, transparent),
+    0 -16px 40px -12px rgba(0, 0, 0, 0.85);
+}
+
+.island-mobile-btn,
+#mobile-menu #close-menu,
+.hero-nav-mobile-btn,
+.about-nav-mobile-btn,
+.app-mobile-btn,
+.events-mobile-btn,
+.gallery-mobile-btn {
+  background: color-mix(in oklab, var(--glass-dark-ink) 56%, transparent);
+  backdrop-filter: blur(4px) saturate(180%) brightness(0.68) contrast(1.12);
+  border: 0;
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 72%, transparent),
+    inset -1px -1px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 30%, transparent),
+    inset 0 1px 8px color-mix(in oklab, var(--glass-ink-foreground) 20%, transparent),
+    inset 0 0 16px 1px color-mix(in oklab, var(--glass-ink-foreground) 14%, transparent),
+    0 8px 20px -10px rgba(0, 0, 0, 0.85);
+}
+
+.hero-ios-widget,
+.about-hero-frame-caption,
+.about-overview-badge,
+.big-fix-caption,
+.event-part-floating-tag,
+.welcome-outro-badge,
+.event-flow-caption {
+  background: color-mix(in oklab, var(--glass-dark-ink) 54%, transparent);
+  backdrop-filter: blur(4px) saturate(180%) brightness(0.66) contrast(1.12);
+  border: 0;
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 74%, transparent),
+    inset -1px -1px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 34%, transparent),
+    inset 0 1px 10px color-mix(in oklab, var(--glass-ink-foreground) 22%, transparent),
+    inset 0 0 22px 1px color-mix(in oklab, var(--glass-ink-foreground) 16%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 20%, transparent),
+    0 14px 34px -14px color-mix(in oklab, var(--glass-dark-ink) 92%, transparent);
+}
+
+.hero-ios-widget:hover {
+  background: color-mix(in oklab, var(--glass-dark-ink) 60%, transparent);
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 84%, transparent),
+    inset -1px -1px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 40%, transparent),
+    inset 0 1px 12px color-mix(in oklab, var(--glass-ink-foreground) 26%, transparent),
+    inset 0 0 26px 1px color-mix(in oklab, var(--glass-ink-foreground) 20%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 26%, transparent),
+    0 18px 38px -12px color-mix(in oklab, var(--glass-dark-ink) 94%, transparent);
+}
+
+/* === 4. CHROMIUM SVG EDGE REFRACTION (NORMAL vs DARK LIQUID GLASS) === */
+html.lens .hero-eyebrow-pill,
+html.lens .hero-btn-secondary,
+html.lens .gallery-zoom-pill,
+html.lens .theme-kv-zoom-pill,
+html.lens .gallery-video-duration,
+html.lens .gallery-video-play-btn {
+  backdrop-filter: url(#liquid-lens) blur(0.5px) saturate(185%) brightness(1.06);
+}
+
+html.lens .macos-dock-tray {
+  backdrop-filter: url(#liquid-lens-bar) blur(10px) saturate(200%) brightness(1.05);
+}
+
+html.lens .hero-ios-widget,
+html.lens .island-mobile-btn,
+html.lens #mobile-menu #close-menu,
+html.lens .hero-nav-mobile-btn,
+html.lens .about-nav-mobile-btn,
+html.lens .app-mobile-btn,
+html.lens .events-mobile-btn,
+html.lens .gallery-mobile-btn {
+  backdrop-filter: url(#liquid-lens) blur(0.5px) saturate(185%) brightness(0.66) contrast(1.14);
+}
+
+html.lens .about-overview-badge,
+html.lens .event-part-floating-tag {
+  backdrop-filter: url(#liquid-lens) blur(0.5px) saturate(185%) brightness(0.64) contrast(1.14);
+}
+
+html.lens .dynamic-island-nav,
+html.lens #mobile-menu .menu-card {
+  backdrop-filter: url(#liquid-lens-bar) blur(0.75px) saturate(185%) brightness(0.68) contrast(1.14);
+}
+
+html.lens .about-hero-frame-caption,
+html.lens .big-fix-caption,
+html.lens .welcome-outro-badge,
+html.lens .event-flow-caption {
+  backdrop-filter: url(#liquid-lens-bar) blur(0.75px) saturate(185%) brightness(0.64) contrast(1.14);
+}

@@ -51,57 +51,51 @@
   }
 }
 
-/* Word-by-word reveal: GUARANTEED SPACING via margin-right */
+/* Word-by-word reveal: pure compositor opacity + translateY (no 82 blur filters) */
 .text-word {
   display: inline-block;
   margin-right: 0.32em; /* Ensures crystal-clear separation between words */
   vertical-align: baseline;
   opacity: 0.16;
-  filter: blur(10px);
-  transform: translateY(12px);
+  transform: translateY(10px);
   color: rgba(255, 255, 255, 0.4);
-  will-change: opacity, filter, transform, color;
 }
 
-/* One-time iOS blur-fade reveal when scrolled into view */
+/* One-time iOS fade-slide reveal when scrolled into view */
 .text-word.revealed {
-  animation: ios-word-blur-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ios-word-blur-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: var(--word-delay, 0ms);
 }
 
 .text-word.revealed.highlight {
-  animation: ios-word-highlight-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: ios-word-highlight-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: var(--word-delay, 0ms);
 }
 
 @keyframes ios-word-blur-in {
   0% {
     opacity: 0.16;
-    filter: blur(10px);
-    transform: translateY(12px);
+    transform: translateY(10px);
     color: rgba(255, 255, 255, 0.25);
   }
   100% {
     opacity: 1;
-    filter: blur(0px);
     transform: translateY(0);
     color: #ffffff;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.18);
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.16);
   }
 }
 
 @keyframes ios-word-highlight-in {
   0% {
     opacity: 0.16;
-    filter: blur(10px);
-    transform: translateY(12px);
+    transform: translateY(10px);
     color: rgba(20, 148, 180, 0.25);
   }
   100% {
     opacity: 1;
-    filter: blur(0px);
     transform: translateY(0);
     color: #1494B4;
-    text-shadow: 0 0 28px rgba(20, 148, 180, 0.45);
+    text-shadow: 0 0 24px rgba(20, 148, 180, 0.4);
   }
 }

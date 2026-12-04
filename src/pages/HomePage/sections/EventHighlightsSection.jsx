@@ -126,29 +126,43 @@ export const EventHighlightsSection = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Monitor scroll position to control sticky dock appearance
+  // Monitor scroll position to control sticky dock appearance (rAF-throttled)
   useEffect(() => {
-    const checkDockVisibility = () => {
+    let rafId = 0;
+    let prevVisible = null;
+
+    const updateDockVisibility = () => {
+      rafId = 0;
       if (!sectionRef.current) return;
       // Dock is strictly desktop-only: mobile (< 769px) has full cards list laid out
       if (typeof window !== 'undefined' && window.innerWidth <= 768) {
-        setIsDockVisible(false);
+        if (prevVisible !== false) {
+          prevVisible = false;
+          setIsDockVisible(false);
+        }
         return;
       }
       const rect = sectionRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
-
-      // Section is active on screen: dock should appear smoothly
-      // Visible once the header approaches viewport, disappears once past section bottom
       const inView = rect.top < windowHeight * 0.75 && rect.bottom > windowHeight * 0.25;
-      setIsDockVisible(inView);
+      if (prevVisible !== inView) {
+        prevVisible = inView;
+        setIsDockVisible(inView);
+      }
+    };
+
+    const checkDockVisibility = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateDockVisibility);
+      }
     };
 
     window.addEventListener('scroll', checkDockVisibility, { passive: true });
     window.addEventListener('resize', checkDockVisibility, { passive: true });
-    checkDockVisibility();
+    updateDockVisibility();
 
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', checkDockVisibility);
       window.removeEventListener('resize', checkDockVisibility);
     };
@@ -265,7 +279,7 @@ export const EventHighlightsSection = () => {
                 }`}
               >
                 <div
-                  className="macos-dock-tray"
+                  className="macos-dock-tray liquid-glass-panel"
                   onMouseLeave={() => setHoveredIndex(null)}
                   role="toolbar"
                   aria-label="Module Dock"
@@ -320,7 +334,7 @@ export const EventHighlightsSection = () => {
                           }}
                         >
                           <div
-                            className="dock-item-tile"
+                            className="dock-item-tile press"
                             aria-hidden="true"
                           >
                             <item.Icon className="dock-tile-icon-svg" strokeWidth={1.65} />

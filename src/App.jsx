@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Navbar, Footer, MobileMenu, BlockLoader } from './components/web';
+import { LiquidLens } from './components/landing/LiquidLens';
 import { HomePage, AboutPage, EventsPage, GalleryPage, ApplicationPage } from './pages';
 import { initGlobalHaptics } from './utils/haptics';
 import { initSmoothScroll, getLenis } from './utils/smoothScroll';
@@ -10,6 +11,7 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const scrolledRef = useRef(false);
 
   // Stable memoized loader callback to prevent re-instantiating effect timers
   const handleLoaderComplete = useCallback(() => {
@@ -26,8 +28,17 @@ function App() {
     // Initialize GSAP-driven Lenis smooth scrolling across the entire site
     const cleanupScroll = initSmoothScroll();
 
+    let scrollRaf = 0;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 300);
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const nextScrolled = window.scrollY > 300;
+        if (scrolledRef.current !== nextScrolled) {
+          scrolledRef.current = nextScrolled;
+          setIsScrolled(nextScrolled);
+        }
+      });
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
 
@@ -71,6 +82,7 @@ function App() {
     window.addEventListener('hashchange', handleRouteChange);
 
     return () => {
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('popstate', handleRouteChange);
       window.removeEventListener('hashchange', handleRouteChange);
@@ -81,6 +93,9 @@ function App() {
 
   return (
     <div className="odyssey-app min-h-screen relative bg-night text-slate-300">
+      {/* SVG Liquid Glass Refraction Filters */}
+      <LiquidLens />
+
       {/* Apple iOS-Grade Page Loader */}
       <BlockLoader key="site-loader" onComplete={handleLoaderComplete} />
 

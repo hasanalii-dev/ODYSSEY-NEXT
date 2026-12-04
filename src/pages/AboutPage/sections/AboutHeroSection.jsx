@@ -20,7 +20,7 @@ export const AboutHeroSection = ({ onOpenMenu }) => {
         {/* Left: Next School Logo + Divider + Odyssey Brand (UNCURVED) */}
         <div className="about-nav-left">
           <a
-            href="https://nextschool.edu.pk"
+            href="https://thenextschool.edu.pk/"
             target="_blank"
             rel="noopener noreferrer"
             className="about-next-box"

@@ -8,7 +8,7 @@ export const MobileMenu = ({ isOpen, onClose }) => {
       <div className="menu-card">
         <button
           id="close-menu"
-          className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white text-lg hover:bg-white/20 transition-all"
+          className="press absolute top-6 right-6 w-10 h-10 rounded-full flex items-center justify-center text-white text-lg hover:text-white transition-all"
           onClick={onClose}
           aria-label="Close menu"
         >

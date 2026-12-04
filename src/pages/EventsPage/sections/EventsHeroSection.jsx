@@ -84,7 +84,7 @@ export const EventsHeroSection = ({ onOpenMenu }) => {
         {/* Left: Next School Logo + Divider + Odyssey Brand */}
         <div className="events-nav-left">
           <a
-            href="https://nextschool.edu.pk"
+            href="https://thenextschool.edu.pk/"
             target="_blank"
             rel="noopener noreferrer"
             className="events-next-box"

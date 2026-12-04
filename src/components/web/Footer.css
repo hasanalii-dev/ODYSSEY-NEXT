@@ -32,8 +32,6 @@
   overflow: hidden;
   opacity: 0.92;
   contain: strict;
-  transform: translateZ(0);
-  will-change: transform;
   mask-image: linear-gradient(180deg, transparent 0%, black 15%, black 85%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 15%, black 85%, transparent 100%);
   transition: opacity 0.5s ease;
@@ -74,11 +72,10 @@
   height: 350px;
   background: radial-gradient(
     ellipse 65% 50% at 50% 0%,
-    rgba(20, 148, 180, 0.08) 0%,
-    rgba(8, 77, 95, 0.03) 50%,
-    transparent 75%
+    rgba(20, 148, 180, 0.06) 0%,
+    rgba(8, 77, 95, 0.025) 50%,
+    transparent 78%
   );
-  filter: blur(50px);
   pointer-events: none;
   z-index: 1;
 }
@@ -91,26 +88,26 @@
 }
 
 /* =========================================================
-   MAIN FOOTER GRID (3 COLUMNS)
+   MAIN FOOTER GRID (4 COLUMNS)
    ========================================================= */
 .footer-main-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3.5rem;
+  gap: 3rem;
   margin-bottom: clamp(3.5rem, 6vw, 5rem);
 }
 
 @media (min-width: 768px) {
   .footer-main-grid {
-    grid-template-columns: 1.25fr 0.95fr 1fr;
-    gap: 3rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.75rem 3rem;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
   .footer-main-grid {
-    grid-template-columns: 1.4fr 1fr 1.1fr;
-    gap: 4rem;
+    grid-template-columns: 1.25fr 0.75fr 1.15fr 1fr;
+    gap: 2.5rem;
   }
 }
 
@@ -212,24 +209,15 @@
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: rgba(10, 12, 16, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #cbd5e1;
+  color: #e2e8f0;
   font-size: 1.15rem;
   text-decoration: none;
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.4);
   transition:
     transform 0.25s cubic-bezier(0.32, 0.72, 0, 1),
     color 0.2s ease,
-    border-color 0.2s ease,
     background-color 0.2s ease,
     box-shadow 0.2s ease;
 }
@@ -237,32 +225,13 @@
 .footer-social-btn:hover {
   transform: translateY(-2px) scale(1.06);
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.65),
-    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.35);
 }
 
-.footer-social-btn:active {
-  transform: scale(0.95);
-}
-
-/* =========================================================
-   DARK FROSTED GLASS: SECTION HEADING PILLS (NOT COLORED)
-   ========================================================= */
 .footer-heading-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.42rem 1.15rem;
+  padding: 0.44rem 1.2rem;
   border-radius: 9999px;
-  background: rgba(10, 12, 16, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  box-shadow:
-    0 4px 14px rgba(0, 0, 0, 0.4),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
   margin-bottom: 1.5rem;
   width: fit-content;
 }
@@ -321,10 +290,8 @@
 
 .footer-link-item:hover {
   color: #ffffff;
-  background: rgba(10, 12, 16, 0.78);
+  background: rgba(10, 12, 16, 0.84);
   border-color: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transform: translateX(4px);
 }
@@ -335,7 +302,95 @@
 }
 
 /* =========================================================
-   COLUMN 3: THE NEXT SCHOOL
+   COLUMN 3: CONTACT DETAILS
+   ========================================================= */
+.footer-col-contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer-contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f1f5f9;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition:
+    transform 0.25s cubic-bezier(0.32, 0.72, 0, 1),
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.footer-contact-item:hover .footer-contact-icon {
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.footer-contact-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.footer-contact-label {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.footer-contact-value,
+.footer-contact-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.45;
+  text-decoration: none;
+  word-break: break-word;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.2s ease;
+}
+
+.footer-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-contact-sep {
+  color: #cbd5e1;
+  margin-right: 0.25rem;
+}
+
+.footer-contact-link:hover {
+  opacity: 0.82;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================================================
+   COLUMN 4: THE NEXT SCHOOL
    ========================================================= */
 .footer-col-school {
   display: flex;
@@ -363,16 +418,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.42rem 1.05rem;
+  padding: 0.44rem 1.1rem;
   border-radius: 9999px;
-  background: rgba(10, 12, 16, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.4),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
 .footer-school-badge-text {
@@ -381,12 +429,9 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
-/* =========================================================
-   DARK FROSTED GLASS: ACTION BUTTON PILL (NOT COLORED)
-   ========================================================= */
 .footer-school-portal-link {
   display: inline-flex;
   align-items: center;
@@ -398,36 +443,18 @@
   text-transform: uppercase;
   color: #ffffff;
   text-decoration: none;
-  padding: 0.58rem 1.25rem;
+  padding: 0.6rem 1.3rem;
   border-radius: 9999px;
-  background: rgba(10, 12, 16, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
   width: fit-content;
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
   transition:
     transform 0.25s cubic-bezier(0.32, 0.72, 0, 1),
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .footer-school-portal-link:hover {
   transform: translateY(-2px);
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.32);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.65),
-    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.35);
-}
-
-.footer-school-portal-link:active {
-  transform: scale(0.96);
 }
 
 /* =========================================================
@@ -461,38 +488,24 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.45rem 1.15rem;
+  padding: 0.48rem 1.2rem;
   border-radius: 9999px;
-  background: rgba(10, 12, 16, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  color: #cbd5e1;
+  color: #e2e8f0;
   font-family: 'Space Grotesk', monospace;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.4),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
   transition:
     transform 0.25s cubic-bezier(0.32, 0.72, 0, 1),
     color 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
 .footer-back-to-top-btn:hover {
   transform: translateY(-2px);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.6),
-    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.35);
 }
 
 .footer-back-to-top-btn:hover i {

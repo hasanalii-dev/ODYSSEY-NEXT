@@ -292,11 +292,10 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse 60% 60% at 50% 50%,
-    rgba(20, 148, 180, 0.09) 0%,
-    rgba(211, 78, 63, 0.035) 45%,
+    rgba(20, 148, 180, 0.08) 0%,
+    rgba(211, 78, 63, 0.03) 45%,
     transparent 75%
   );
-  filter: blur(85px);
   pointer-events: none;
   z-index: 0;
 }

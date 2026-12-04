@@ -76,7 +76,7 @@ export const GalleryHeroSection = ({ onOpenMenu }) => {
         {/* Left: Next School Logo + Divider + Odyssey Brand */}
         <div className="gallery-nav-left">
           <a
-            href="https://nextschool.edu.pk"
+            href="https://thenextschool.edu.pk/"
             target="_blank"
             rel="noopener noreferrer"
             className="gallery-next-box"

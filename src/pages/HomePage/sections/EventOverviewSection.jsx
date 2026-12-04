@@ -11,7 +11,6 @@ export const EventOverviewSection = () => {
         {/* --- 1. SECTION HEADER --- */}
         <div className="philosophy-header">
           <div className="philosophy-eyebrow">
-            <span className="philosophy-eyebrow-dot" />
             <span className="philosophy-eyebrow-text">The Philosophy &bull; Odyssey 2027</span>
           </div>
 

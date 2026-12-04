@@ -4,6 +4,7 @@ import {
   AboutOverviewSection,
   TheBigFixSection,
   EventPartsSection,
+  CampusesSection,
   WelcomeOutroSection,
 } from './sections';
 import './AboutPage.css';
@@ -28,7 +29,10 @@ export const AboutPage = ({ onOpenMenu }) => {
       {/* 4. Two Exciting Parts: Project Exhibition & Team Challenges */}
       <EventPartsSection />
 
-      {/* 5. Welcome to The Big Fix: Community Outro & Possibilities */}
+      {/* 5. Participating Campuses Section */}
+      <CampusesSection />
+
+      {/* 6. Welcome to The Big Fix: Community Outro & Possibilities */}
       <WelcomeOutroSection />
     </main>
   );

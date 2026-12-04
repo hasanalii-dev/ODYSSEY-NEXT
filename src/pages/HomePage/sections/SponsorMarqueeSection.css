@@ -1,0 +1,167 @@
+/* =========================================================
+   SPONSOR MARQUEE SECTION (Directly below Hero on HomePage)
+   - Seamless infinite horizontal brand logo ribbon
+   - Dark obsidian frosted glass chips (uncurved logo containers)
+   - Zero-jank GPU translate3d animation + pause on hover
+   ========================================================= */
+
+.sponsor-marquee-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #05070A 0%, #070b11 50%, #05070A 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+  overflow: hidden;
+  contain: layout style paint;
+  z-index: 10;
+}
+
+.sponsor-marquee-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.sponsor-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.44rem 1.25rem;
+  border-radius: 9999px;
+}
+
+.sponsor-eyebrow-text {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+.sponsor-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.sponsor-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sponsor-infinite-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.sponsor-marquee-viewport:hover .sponsor-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes sponsor-infinite-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sponsor-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.35rem 0.625rem;
+  flex-shrink: 0;
+}
+
+.sponsor-logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  height: 82px;
+  padding: 0.75rem 1.35rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(56, 214, 248, 0.08);
+  transition:
+    transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.sponsor-logo-card:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: #ffffff;
+  border-color: rgba(56, 214, 248, 0.65);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(56, 214, 248, 0.18);
+}
+
+.sponsor-logo-img {
+  max-height: 54px;
+  max-width: 150px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0 !important;
+  display: block;
+}
+
+.sponsor-placeholder-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.sponsor-placeholder-mark {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  color: #38d6f8;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.sponsor-placeholder-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.sponsor-placeholder-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+}
+
+.sponsor-placeholder-tier {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .sponsor-logo-card {
+    min-width: 180px;
+    height: 62px;
+    padding: 0.65rem 1.15rem;
+  }
+}

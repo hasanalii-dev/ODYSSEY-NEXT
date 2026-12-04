@@ -95,13 +95,13 @@ export const Footer = () => {
               Where problems become possibilities.
             </p>
 
-            {/* Social Links Pill Row (DARK Glassmorphism Frosted Glass) */}
+            {/* Social Links Pill Row (TRUE DARK LIQUID GLASS) */}
             <div className="footer-social-row">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/p/DUkRzr3iLyx/?img_index=13"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-social-btn"
+                className="footer-social-btn liquid-glass-dark press"
                 aria-label="Instagram"
                 onClick={() => triggerHaptic('selection')}
               >
@@ -111,7 +111,7 @@ export const Footer = () => {
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-social-btn"
+                className="footer-social-btn liquid-glass-dark press"
                 aria-label="Facebook"
                 onClick={() => triggerHaptic('selection')}
               >
@@ -121,7 +121,7 @@ export const Footer = () => {
                 href="https://thenextschool.edu.pk"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-social-btn"
+                className="footer-social-btn liquid-glass-dark press"
                 aria-label="The Next School Website"
                 onClick={() => triggerHaptic('selection')}
               >
@@ -132,7 +132,6 @@ export const Footer = () => {
 
           {/* Column 2: QUICK LINKS */}
           <div className="footer-col-links">
-            {/* DARK Glassmorphism Section Pill */}
             <div className="footer-heading-pill">
               <span className="footer-heading-text">QUICK LINKS</span>
             </div>
@@ -205,9 +204,85 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 3: THE NEXT SCHOOL */}
+          {/* Column 3: CONTACT DETAILS */}
+          <div id="contact-details" className="footer-col-contact">
+            <div className="footer-heading-pill">
+              <span className="footer-heading-text">CONTACT DETAILS</span>
+            </div>
+
+            <div className="footer-contact-list">
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon" aria-hidden="true">
+                  <i className="bi bi-geo-alt"></i>
+                </span>
+                <div className="footer-contact-meta">
+                  <span className="footer-contact-label">Head Office Address</span>
+                  <span className="footer-contact-value">38-C Block-6, PECHS, Karachi</span>
+                </div>
+              </div>
+
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon" aria-hidden="true">
+                  <i className="bi bi-telephone"></i>
+                </span>
+                <div className="footer-contact-meta">
+                  <span className="footer-contact-label">Contact</span>
+                  <div className="footer-contact-links">
+                    <a
+                      href="tel:+923355556398"
+                      className="footer-contact-link"
+                      onClick={() => triggerHaptic('selection')}
+                    >
+                      0335-5556398
+                    </a>
+                    <span className="footer-contact-sep">, </span>
+                    <a
+                      href="tel:+923355556398"
+                      className="footer-contact-link"
+                      onClick={() => triggerHaptic('selection')}
+                    >
+                      0335-555(NEXT)
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon" aria-hidden="true">
+                  <i className="bi bi-headset"></i>
+                </span>
+                <div className="footer-contact-meta">
+                  <span className="footer-contact-label">Landline</span>
+                  <a
+                    href="tel:+922134373200"
+                    className="footer-contact-link"
+                    onClick={() => triggerHaptic('selection')}
+                  >
+                    +92 21 34373200
+                  </a>
+                </div>
+              </div>
+
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon" aria-hidden="true">
+                  <i className="bi bi-envelope"></i>
+                </span>
+                <div className="footer-contact-meta">
+                  <span className="footer-contact-label">Email</span>
+                  <a
+                    href="mailto:info@thenextschool.edu.pk"
+                    className="footer-contact-link"
+                    onClick={() => triggerHaptic('selection')}
+                  >
+                    info@thenextschool.edu.pk
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 4: THE NEXT SCHOOL */}
           <div className="footer-col-school">
-            {/* DARK Glassmorphism Section Pill */}
             <div className="footer-heading-pill">
               <span className="footer-heading-text">THE NEXT SCHOOL</span>
             </div>
@@ -216,7 +291,6 @@ export const Footer = () => {
               Odyssey, our flagship STEAM event, organized by The Next School for the Next Schools.
             </p>
 
-            {/* DARK Glassmorphism Badge Pill */}
             <div className="footer-school-badge">
               <div className="footer-school-badge-inner">
                 <i className="bi bi-award"></i>
@@ -224,12 +298,11 @@ export const Footer = () => {
               </div>
             </div>
 
-            {/* DARK Glassmorphism Action Button (NOT COLORED) */}
             <a
               href="https://thenextschool.edu.pk"
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-school-portal-link"
+              className="footer-school-portal-link liquid-glass-dark press"
               onClick={() => triggerHaptic('selection')}
             >
               <span>Visit Official Website</span>
@@ -246,10 +319,9 @@ export const Footer = () => {
             &copy; 2027 The Next School. All rights reserved.
           </p>
 
-          {/* DARK Glassmorphism Back-to-Top Button */}
           <button
             onClick={scrollToTop}
-            className="footer-back-to-top-btn"
+            className="footer-back-to-top-btn liquid-glass-dark press"
             title="Scroll back to top"
           >
             <span>Back to Top</span>

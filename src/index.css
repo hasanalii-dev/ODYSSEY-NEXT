@@ -50,7 +50,103 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* 120fps GPU Promotion & Spring Tactile Feedback */
+/* =========================================================
+   TRUE iOS LIQUID GLASS MATERIAL SYSTEM (4-LAYER)
+   Transmission + Diffusion + SVG Refraction + Specular Lighting
+   ========================================================= */
+:root {
+  --glass-card: #101622;
+  --glass-ink: #05070a;
+  --glass-dark-ink: #020408;
+  --glass-ink-foreground: #ffffff;
+}
+
+/* Normal Liquid Glass (default for controls, cards, buttons, pills) */
+.liquid-glass {
+  background: color-mix(in oklab, var(--glass-card) 48%, transparent);
+  backdrop-filter: blur(6px) saturate(180%) brightness(1.04);
+  border: 0;
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 52%, transparent),
+    inset -1px -1px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 24%, transparent),
+    inset 0 0 14px color-mix(in oklab, var(--glass-ink-foreground) 10%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 14%, transparent),
+    0 12px 32px -16px color-mix(in oklab, var(--glass-ink) 70%, transparent);
+}
+
+/* Dark Liquid Glass Bar (Dynamic Island Navbar) */
+.liquid-glass-bar {
+  background: color-mix(in oklab, var(--glass-dark-ink) 56%, transparent);
+  backdrop-filter: blur(6px) saturate(180%) brightness(0.68) contrast(1.12);
+  border: 0;
+  box-shadow:
+    inset 0 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 76%, transparent),
+    inset 0 -1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 32%, transparent),
+    inset 1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 46%, transparent),
+    inset -1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 26%, transparent),
+    inset 0 1px 10px color-mix(in oklab, var(--glass-ink-foreground) 22%, transparent),
+    inset 0 0 22px 1px color-mix(in oklab, var(--glass-ink-foreground) 16%, transparent),
+    0 14px 32px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* Normal Liquid Glass Panel (Dock & Menu drawer) */
+.liquid-glass-panel {
+  background: color-mix(in oklab, color-mix(in oklab, var(--glass-card) 94%, var(--glass-ink)) 62%, transparent);
+  backdrop-filter: blur(60px) saturate(200%) brightness(1.05);
+  border: 0;
+  box-shadow:
+    inset 0 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 50%, transparent),
+    inset 0 -1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 22%, transparent),
+    inset 1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 30%, transparent),
+    inset -1.5px 0 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 18%, transparent),
+    inset 0 0 18px color-mix(in oklab, var(--glass-ink-foreground) 8%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 14%, transparent),
+    0 14px 34px -18px color-mix(in oklab, var(--glass-ink) 80%, transparent);
+}
+
+/* Normal Liquid Glass Control (pills, footer icons, secondary buttons) */
+.liquid-glass-dark {
+  background: color-mix(in oklab, var(--glass-card) 44%, transparent);
+  backdrop-filter: blur(5px) saturate(180%) brightness(1.06);
+  border: 0;
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 52%, transparent),
+    inset -1px -1px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 24%, transparent),
+    inset 0 0 16px color-mix(in oklab, var(--glass-ink-foreground) 10%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 14%, transparent),
+    0 12px 30px -16px color-mix(in oklab, var(--glass-ink) 75%, transparent);
+}
+
+/* Enable Chromium SVG Displacement Refraction when html.lens is active */
+html.lens .liquid-glass {
+  backdrop-filter: url(#liquid-lens) blur(0.75px) saturate(185%) brightness(1.04);
+}
+
+html.lens .liquid-glass-bar {
+  backdrop-filter: url(#liquid-lens-bar) blur(0.75px) saturate(185%) brightness(0.68) contrast(1.14);
+}
+
+html.lens .liquid-glass-panel {
+  backdrop-filter: url(#liquid-lens-bar) blur(10px) saturate(200%) brightness(1.05);
+}
+
+html.lens .liquid-glass-dark {
+  backdrop-filter: url(#liquid-lens) blur(0.5px) saturate(185%) brightness(1.06);
+}
+
+/* iOS Tactile Press Response */
+.press {
+  transition-property: transform, background-color, color, opacity, height, width, padding;
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.press:active {
+  transform: scale(0.94);
+  transition-duration: 120ms;
+}
+
+/* Lightweight Spring Tactile Feedback (avoid global will-change GPU layer bloat) */
 button,
 a,
 input,
@@ -67,9 +163,6 @@ input,
               box-shadow 0.24s cubic-bezier(0.32, 0.72, 0, 1),
               background-color 0.2s ease,
               border-color 0.2s ease;
-  will-change: transform;
-  backface-visibility: hidden;
-  transform: translateZ(0);
 }
 
 button:active,
@@ -79,7 +172,20 @@ a:active,
 .hero-btn-explore:active,
 .hero-campus-badge:active,
 .hero-eyebrow-pill:active {
-  transform: scale(0.965) translateZ(0);
+  transform: scale(0.965);
+}
+
+/* Skip offscreen layout & paint work for below-the-fold sections */
+.sponsor-marquee-section,
+.text-reveal-root,
+.philosophy-section-root,
+.highlights-section-root,
+.participation-section-root,
+.campuses-section-root,
+.theme-kv-section,
+.footer-root {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
 }
 
 /* === 1. KINETIC BLOCK LOADER === */
@@ -201,7 +307,7 @@ a:active,
 .menu-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(2, 4, 8, 0.38);
   opacity: 0;
   transition: opacity 0.5s ease;
 }
@@ -212,7 +318,6 @@ a:active,
   left: 0;
   width: 100%;
   height: 75%;
-  background: #0B0F15;
   border-top-left-radius: 2rem;
   border-top-right-radius: 2rem;
   transform: translateY(110%);
@@ -221,7 +326,6 @@ a:active,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 #mobile-menu.open .menu-backdrop {

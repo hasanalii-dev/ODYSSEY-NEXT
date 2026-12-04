@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Maximize2, X, ChevronLeft, ChevronRight, Play, Film } from 'lucide-react';
 import { triggerHaptic } from '../../../utils/haptics';
 import { useGsapParallax } from '../../../utils/useGsapParallax';
 import './GalleryGridSection.css';
+
+const MEDIA_TYPES = ['All Media', 'Pictures', 'Videos'];
 
 const YEARS = [
   'All Years',
@@ -18,6 +20,36 @@ const CATEGORIES = [
   'Prototype Quest',
   'Photography Exhibition',
   'Pure Bazaar',
+];
+
+/**
+ * Shared Gallery Video Reels (2 Official 9:16 Reels)
+ */
+const GALLERY_VIDEOS = [
+  {
+    id: 'vid-odyssey-2026-winners',
+    year: '2026',
+    category: 'ODYSSEY 2026',
+    title: 'Odyssey 2026 Winners',
+    subtitle: 'This win belongs to our students who dared to create, innovate, and push beyond.',
+    duration: 'REEL • 9:16',
+    posterUrl:
+      'https://res.cloudinary.com/poxpgjmw/video/upload/so_1,f_auto,q_auto/v1796391333/Odyssey_Winners_This_win_belongs_to_our_students_who_dared_to_create_innovate_and_push_be_2_hdoe5c.jpg',
+    videoUrl:
+      'https://res.cloudinary.com/poxpgjmw/video/upload/q_auto/v1796391333/Odyssey_Winners_This_win_belongs_to_our_students_who_dared_to_create_innovate_and_push_be_2_hdoe5c.mp4',
+  },
+  {
+    id: 'vid-odyssey-2026',
+    year: '2026',
+    category: 'ODYSSEY 2026',
+    title: 'Odyssey 2026',
+    subtitle: 'Looking back at the mind-blowing mysteries and breakthroughs unveiled at Odyssey.',
+    duration: 'REEL • 9:16',
+    posterUrl:
+      'https://res.cloudinary.com/poxpgjmw/video/upload/so_1,f_auto,q_auto/v1796391330/As_Odyssey_2026_sits_around_the_corner_let_us_think_back_to_what_mind_blowing_mysteries_were_un_efdf71.jpg',
+    videoUrl:
+      'https://res.cloudinary.com/poxpgjmw/video/upload/q_auto/v1796391330/As_Odyssey_2026_sits_around_the_corner_let_us_think_back_to_what_mind_blowing_mysteries_were_un_efdf71.mp4',
+  },
 ];
 
 const GALLERY_ITEMS = [
@@ -223,9 +255,11 @@ const GalleryCard = ({ item, onOpenLightbox }) => {
 };
 
 export const GalleryGridSection = () => {
+  const [activeMediaType, setActiveMediaType] = useState('All Media');
   const [activeYear, setActiveYear] = useState('All Years');
   const [activeCategory, setActiveCategory] = useState('All Moments');
   const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedVideo, setSelectedVideo] = useState(null);
 
   const filteredItems = GALLERY_ITEMS.filter((item) => {
     const matchesYear =
@@ -240,11 +274,17 @@ export const GalleryGridSection = () => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedImage(null);
+        setSelectedVideo(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  const handleSelectMediaType = (type) => {
+    triggerHaptic('selection');
+    setActiveMediaType(type);
+  };
 
   const handleSelectYear = (year) => {
     triggerHaptic('selection');
@@ -261,6 +301,12 @@ export const GalleryGridSection = () => {
     setSelectedImage(item);
   };
 
+  const handleOpenVideoLightbox = (video) => {
+    if (!video.videoUrl) return;
+    triggerHaptic('pop');
+    setSelectedVideo(video);
+  };
+
   const handleNavigateLightbox = (direction) => {
     if (!selectedImage) return;
     triggerHaptic('selection');
@@ -271,19 +317,39 @@ export const GalleryGridSection = () => {
     setSelectedImage(filteredItems[nextIndex]);
   };
 
+  const showPictures = activeMediaType === 'All Media' || activeMediaType === 'Pictures';
+  const showVideos = activeMediaType === 'All Media' || activeMediaType === 'Videos';
+
   return (
     <section className="gallery-grid-section" id="explore">
       <div className="gallery-grid-container">
         {/* Section Header: Section 3 Title */}
         <div className="gallery-section-header">
           <div className="gallery-section-eyebrow">
-            <span className="gallery-eyebrow-dot" />
-            <span>3-YEAR HISTORICAL VISUAL ARCHIVE</span>
+            <span>IMAGES &amp; VIDEOS VISUAL ARCHIVE</span>
           </div>
 
           <h2 className="gallery-section-title">
             Explore the <span className="gallery-section-title-accent">Gallery</span>
           </h2>
+        </div>
+
+        {/* Media Type Filter Bar (All Media / Pictures / Videos) */}
+        <div className="gallery-media-bar" role="tablist" aria-label="Media Type">
+          {MEDIA_TYPES.map((mediaType) => {
+            const isActive = activeMediaType === mediaType;
+            return (
+              <button
+                key={mediaType}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleSelectMediaType(mediaType)}
+                className={`gallery-media-pill liquid-glass-dark press ${isActive ? 'active' : ''}`}
+              >
+                <span>{mediaType}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Year Filter Controls: Past 3 Years Archive */}
@@ -322,20 +388,73 @@ export const GalleryGridSection = () => {
           })}
         </div>
 
-        {/* Editorial Masonry Visual Exhibition Grid with Parallax & Skeleton Loaders */}
-        <div className="gallery-masonry-grid">
-          {filteredItems.map((item) => (
-            <GalleryCard
-              key={item.id}
-              item={item}
-              onOpenLightbox={handleOpenLightbox}
-            />
-          ))}
-        </div>
+        {/* =========================================================
+            SHARED GALLERY PICTURES GRID
+            ========================================================= */}
+        {showPictures && (
+          <div className="gallery-masonry-grid">
+            {filteredItems.map((item) => (
+              <GalleryCard
+                key={item.id}
+                item={item}
+                onOpenLightbox={handleOpenLightbox}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* =========================================================
+            SHARED GALLERY VIDEOS SECTION
+            ========================================================= */}
+        {showVideos && (
+          <div id="gallery-videos" className="gallery-videos-block">
+            <div className="gallery-videos-header">
+              <div className="gallery-section-eyebrow">
+                <Film size={14} />
+                <span>ODYSSEY MOTION &amp; HIGHLIGHTS</span>
+              </div>
+              <h3 className="gallery-videos-title">
+                Featured <span className="gallery-section-title-accent">Videos</span>
+              </h3>
+            </div>
+
+            <div className="gallery-videos-grid">
+              {GALLERY_VIDEOS.map((video) => (
+                <div
+                  key={video.id}
+                  className="gallery-video-card is-playable"
+                  onClick={() => handleOpenVideoLightbox(video)}
+                >
+                  <div className="gallery-video-viewport">
+                    <img
+                      src={video.posterUrl}
+                      alt={video.title}
+                      loading="lazy"
+                      className="gallery-video-preview"
+                    />
+                    <div className="gallery-video-scrim" />
+                    <div className="gallery-video-play-btn" aria-hidden="true">
+                      <Play size={22} fill="currentColor" />
+                    </div>
+                    <span className="gallery-video-duration">{video.duration}</span>
+                  </div>
+
+                  <div className="gallery-card-details">
+                    <div className="gallery-meta-row">
+                      <span className="gallery-cat-badge">{video.category}</span>
+                    </div>
+                    <h4 className="gallery-card-title">{video.title}</h4>
+                    <p className="gallery-card-subtitle">{video.subtitle}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* =========================================================
-          FULL-SCREEN DARK GLASS LIGHTBOX MODAL
+          FULL-SCREEN DARK GLASS IMAGE LIGHTBOX MODAL
           ========================================================= */}
       <AnimatePresence>
         {selectedImage && (
@@ -402,6 +521,57 @@ export const GalleryGridSection = () => {
                 </div>
                 <h3 className="gallery-lightbox-title">{selectedImage.title}</h3>
                 <p className="gallery-lightbox-subtitle">{selectedImage.subtitle}</p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* =========================================================
+          FULL-SCREEN DARK GLASS VIDEO LIGHTBOX MODAL
+          ========================================================= */}
+      <AnimatePresence>
+        {selectedVideo && (
+          <motion.div
+            className="gallery-lightbox-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setSelectedVideo(null)}
+          >
+            <motion.div
+              className="gallery-lightbox-content"
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="gallery-lightbox-close"
+                onClick={() => setSelectedVideo(null)}
+                aria-label="Close video player"
+              >
+                <X size={20} />
+              </button>
+
+              <div className="gallery-lightbox-stage">
+                <video
+                  src={selectedVideo.videoUrl}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="gallery-lightbox-video"
+                />
+              </div>
+
+              <div className="gallery-lightbox-meta">
+                <div className="gallery-lightbox-tags">
+                  <span className="gallery-lightbox-category">{selectedVideo.category}</span>
+                </div>
+                <h3 className="gallery-lightbox-title">{selectedVideo.title}</h3>
+                <p className="gallery-lightbox-subtitle">{selectedVideo.subtitle}</p>
               </div>
             </motion.div>
           </motion.div>

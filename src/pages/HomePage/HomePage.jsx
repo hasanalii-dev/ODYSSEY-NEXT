@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   HeroSection,
+  SponsorMarqueeSection,
   TextRevealSection,
   EventOverviewSection,
   EventHighlightsSection,
@@ -14,16 +15,19 @@ export const HomePage = ({ isLoaded, onOpenMenu }) => {
       {/* 1. Hero: iOS Blur Fade Up Single Hero */}
       <HeroSection isLoaded={isLoaded} onOpenMenu={onOpenMenu} />
 
-      {/* 2. Text Reveal Section: Only text with scroll reveal animation */}
+      {/* 2. Official Sponsors Infinite Marquee Ribbon */}
+      <SponsorMarqueeSection />
+
+      {/* 3. Text Reveal Section: Only text with scroll reveal animation */}
       <TextRevealSection />
 
-      {/* 3. Event Overview */}
+      {/* 4. Event Overview */}
       <EventOverviewSection />
 
-      {/* 4. Event Highlights & Flagship Experiences */}
+      {/* 5. Event Highlights & Flagship Experiences */}
       <EventHighlightsSection />
 
-      {/* 5. Participation and Registrations */}
+      {/* 6. Participation and Registrations */}
       <ParticipationRegistrationSection />
     </main>
   );

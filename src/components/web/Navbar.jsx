@@ -17,11 +17,11 @@ export const Navbar = ({ onOpenMenu, isVisible = true, currentRoute = 'home' }) 
       id="navbar-wrapper"
       aria-hidden={!isVisible}
     >
-      <nav className="dynamic-island-nav" aria-label="Quick Navigation">
+      <nav className="dynamic-island-nav liquid-glass-bar" aria-label="Quick Navigation">
         {/* Left: Next School Uncurved Logo + Divider + Odyssey Brand */}
         <div className="island-left">
           <a
-            href="https://nextschool.edu.pk"
+            href="https://thenextschool.edu.pk/"
             target="_blank"
             rel="noopener noreferrer"
             className="island-next-logo"
@@ -108,7 +108,7 @@ export const Navbar = ({ onOpenMenu, isVisible = true, currentRoute = 'home' }) 
               triggerHaptic('medium');
               onOpenMenu?.();
             }}
-            className="island-mobile-btn"
+            className="island-mobile-btn liquid-glass-dark press"
             aria-label="Open navigation menu"
           >
             <i className="bi bi-list"></i>

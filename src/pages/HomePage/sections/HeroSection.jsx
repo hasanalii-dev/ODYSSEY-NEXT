@@ -20,7 +20,7 @@ export const HeroSection = ({ isLoaded = false, onOpenMenu }) => {
         {/* Left: Next School Logo + Divider + Odyssey Brand (NOT CURVED) */}
         <div className="hero-nav-left">
           <a
-            href="https://nextschool.edu.pk"
+            href="https://thenextschool.edu.pk/"
             target="_blank"
             rel="noopener noreferrer"
             className="hero-next-box"
@@ -103,7 +103,7 @@ export const HeroSection = ({ isLoaded = false, onOpenMenu }) => {
 
           <button
             onClick={() => onOpenMenu?.()}
-            className="hero-nav-mobile-btn"
+            className="hero-nav-mobile-btn liquid-glass-dark press"
             aria-label="Open navigation menu"
           >
             <i className="bi bi-list"></i>
@@ -120,8 +120,8 @@ export const HeroSection = ({ isLoaded = false, onOpenMenu }) => {
         <div className="hero-grid">
           {/* LEFT COLUMN: Content */}
           <div className="hero-content-col">
-            {/* Sleek Glassmorphism Pill Badge (No Dot) */}
-            <div className="hero-eyebrow-pill">
+            {/* Sleek Liquid Glass Pill Badge (No Dot) */}
+            <div className="hero-eyebrow-pill liquid-glass-dark">
               <span className="hero-eyebrow-text">A NEXT SCHOOL INITIATIVE</span>
               <span className="hero-eyebrow-sep" aria-hidden="true">&bull;</span>
               <span className="hero-eyebrow-edition">ODYSSEY 2027</span>
@@ -146,7 +146,7 @@ export const HeroSection = ({ isLoaded = false, onOpenMenu }) => {
                 <i className="bi bi-arrow-right hero-btn-arrow" aria-hidden="true"></i>
               </a>
 
-              <a href="#highlights" className="hero-btn-secondary">
+              <a href="#highlights" className="hero-btn-secondary liquid-glass-dark press">
                 <span>View Exhibits</span>
               </a>
             </div>
@@ -166,7 +166,7 @@ export const HeroSection = ({ isLoaded = false, onOpenMenu }) => {
               />
 
               {/* iOS Widget 1: Biomimicry (Top-Left) */}
-              <div className="hero-ios-widget widget-biomimicry">
+              <div className="hero-ios-widget widget-biomimicry liquid-glass-dark press">
                 <div className="widget-icon-box box-biomimicry">
                   <i className="bi bi-flower1" aria-hidden="true"></i>
                 </div>
@@ -178,7 +178,7 @@ export const HeroSection = ({ isLoaded = false, onOpenMenu }) => {
               </div>
 
               {/* iOS Widget 2: Math (Middle-Right) */}
-              <div className="hero-ios-widget widget-math">
+              <div className="hero-ios-widget widget-math liquid-glass-dark press">
                 <div className="widget-icon-box box-math">
                   <i className="bi bi-infinity" aria-hidden="true"></i>
                 </div>
@@ -190,7 +190,7 @@ export const HeroSection = ({ isLoaded = false, onOpenMenu }) => {
               </div>
 
               {/* iOS Widget 3: Robotics (Bottom-Left) */}
-              <div className="hero-ios-widget widget-robotics">
+              <div className="hero-ios-widget widget-robotics liquid-glass-dark press">
                 <div className="widget-icon-box box-robotics">
                   <i className="bi bi-cpu" aria-hidden="true"></i>
                 </div>
