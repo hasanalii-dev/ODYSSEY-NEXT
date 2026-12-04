@@ -20,11 +20,10 @@ export const initSmoothScroll = () => {
   }
 
   const lenis = new Lenis({
-    duration: 1.0,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Smooth Apple-style exponential deceleration
+    lerp: 0.16,
     smoothWheel: true,
     wheelMultiplier: 1.0,
-    touchMultiplier: 1.4,
+    touchMultiplier: 1.25,
   });
 
   lenisInstance = lenis;
@@ -32,14 +31,13 @@ export const initSmoothScroll = () => {
   // Synchronize Lenis scroll position with GSAP ScrollTrigger updates
   lenis.on('scroll', ScrollTrigger.update);
 
-  // Drive Lenis tick via GSAP ticker for 120fps fluid synchronization
+  // Drive Lenis tick via GSAP ticker for crisp frame synchronization without sluggish lag catch-up
   const tickerCallback = (time) => {
     lenis.raf(time * 1000);
   };
 
   gsap.ticker.add(tickerCallback);
-  // Re-enable GSAP lag smoothing to smoothly absorb any micro-frame drops instead of stuttering
-  gsap.ticker.lagSmoothing(500, 33);
+  gsap.ticker.lagSmoothing(0);
 
   // Return cleanup function
   return () => {

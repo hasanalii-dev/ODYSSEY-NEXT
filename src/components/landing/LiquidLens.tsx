@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 // General-purpose lens for buttons, cards, icons, and compact controls.
 const MAP = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+  `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 200 200">
     <defs>
       <linearGradient id="r" x1="0" x2="1">
         <stop offset="0" stop-color="#000"/>
@@ -15,7 +15,7 @@ const MAP = `data:image/svg+xml;utf8,${encodeURIComponent(
       </linearGradient>
 
       <filter id="b">
-        <feGaussianBlur stdDeviation="9"/>
+        <feGaussianBlur stdDeviation="7"/>
       </filter>
     </defs>
 
@@ -28,11 +28,11 @@ const MAP = `data:image/svg+xml;utf8,${encodeURIComponent(
     />
 
     <rect
-      x="24"
-      y="24"
-      width="152"
-      height="152"
-      rx="34"
+      x="20"
+      y="20"
+      width="160"
+      height="160"
+      rx="30"
       fill="#808000"
       filter="url(#b)"
     />
@@ -41,7 +41,7 @@ const MAP = `data:image/svg+xml;utf8,${encodeURIComponent(
 
 // A flatter lens for wide elements such as navbars and docks.
 const MAP_BAR = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+  `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 200 200">
     <defs>
       <linearGradient id="r" x1="0" x2="1">
         <stop offset="0" stop-color="#000"/>
@@ -54,7 +54,7 @@ const MAP_BAR = `data:image/svg+xml;utf8,${encodeURIComponent(
       </linearGradient>
 
       <filter id="b">
-        <feGaussianBlur stdDeviation="8"/>
+        <feGaussianBlur stdDeviation="6"/>
       </filter>
     </defs>
 
@@ -67,11 +67,11 @@ const MAP_BAR = `data:image/svg+xml;utf8,${encodeURIComponent(
     />
 
     <rect
-      x="16"
-      y="48"
-      width="168"
-      height="104"
-      rx="22"
+      x="14"
+      y="52"
+      width="172"
+      height="96"
+      rx="18"
       fill="#808000"
       filter="url(#b)"
     />
@@ -125,7 +125,7 @@ export function LiquidLens() {
         <feDisplacementMap
           in="SourceGraphic"
           in2="map"
-          scale="44"
+          scale="24"
           xChannelSelector="R"
           yChannelSelector="G"
         />
@@ -148,7 +148,7 @@ export function LiquidLens() {
         <feDisplacementMap
           in="SourceGraphic"
           in2="map"
-          scale="32"
+          scale="18"
           xChannelSelector="R"
           yChannelSelector="G"
         />

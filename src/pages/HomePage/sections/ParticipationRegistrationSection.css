@@ -255,7 +255,7 @@
 
 /* =========================================================
    WAVE GRADIENT BACKGROUND LAYER
-   3 Sine Waves with same amplitude, staggered Y offsets + Gaussian Blur
+   3 Sine Waves with same amplitude, staggered Y offsets + Quarter-Res GPU Blur
    ========================================================= */
 .part-wave-bg {
   position: absolute;
@@ -267,16 +267,13 @@
   overflow: hidden;
   opacity: 0.92;
   contain: strict;
-  transform: translateZ(0);
-  will-change: transform;
   mask-image: linear-gradient(180deg, transparent 0%, black 15%, black 85%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 15%, black 85%, transparent 100%);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity 0.35s ease;
 }
 
 .participation-card:hover .part-wave-bg {
   opacity: 0.98;
-  transform: scale(1.03);
 }
 
 .part-wave-svg {

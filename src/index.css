@@ -91,8 +91,8 @@ body {
 
 /* Normal Liquid Glass Panel (Dock & Menu drawer) */
 .liquid-glass-panel {
-  background: color-mix(in oklab, color-mix(in oklab, var(--glass-card) 94%, var(--glass-ink)) 62%, transparent);
-  backdrop-filter: blur(60px) saturate(200%) brightness(1.05);
+  background: color-mix(in oklab, color-mix(in oklab, var(--glass-card) 94%, var(--glass-ink)) 72%, transparent);
+  backdrop-filter: blur(12px) saturate(180%) brightness(1.05);
   border: 0;
   box-shadow:
     inset 0 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 50%, transparent),
@@ -104,10 +104,10 @@ body {
     0 14px 34px -18px color-mix(in oklab, var(--glass-ink) 80%, transparent);
 }
 
-/* Normal Liquid Glass Control (pills, footer icons, secondary buttons) */
+/* Normal Liquid Glass Control (pills, footer icons, secondary buttons - zero SVG readback lag) */
 .liquid-glass-dark {
-  background: color-mix(in oklab, var(--glass-card) 44%, transparent);
-  backdrop-filter: blur(5px) saturate(180%) brightness(1.06);
+  background: color-mix(in oklab, var(--glass-card) 68%, transparent);
+  backdrop-filter: none;
   border: 0;
   box-shadow:
     inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 52%, transparent),
@@ -117,21 +117,9 @@ body {
     0 12px 30px -16px color-mix(in oklab, var(--glass-ink) 75%, transparent);
 }
 
-/* Enable Chromium SVG Displacement Refraction when html.lens is active */
-html.lens .liquid-glass {
-  backdrop-filter: url(#liquid-lens) blur(0.75px) saturate(185%) brightness(1.04);
-}
-
-html.lens .liquid-glass-bar {
+/* Enable Chromium SVG Displacement Refraction strictly on focal glass bar */
+html.lens .island-active .liquid-glass-bar {
   backdrop-filter: url(#liquid-lens-bar) blur(0.75px) saturate(185%) brightness(0.68) contrast(1.14);
-}
-
-html.lens .liquid-glass-panel {
-  backdrop-filter: url(#liquid-lens-bar) blur(10px) saturate(200%) brightness(1.05);
-}
-
-html.lens .liquid-glass-dark {
-  backdrop-filter: url(#liquid-lens) blur(0.5px) saturate(185%) brightness(1.06);
 }
 
 /* iOS Tactile Press Response */
@@ -175,7 +163,7 @@ a:active,
   transform: scale(0.965);
 }
 
-/* Skip offscreen layout & paint work for below-the-fold sections */
+/* Contain layout/style cleanly without dynamic height jumps during scroll */
 .sponsor-marquee-section,
 .text-reveal-root,
 .philosophy-section-root,
@@ -184,8 +172,7 @@ a:active,
 .campuses-section-root,
 .theme-kv-section,
 .footer-root {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 680px;
+  contain: layout style;
 }
 
 /* === 1. KINETIC BLOCK LOADER === */

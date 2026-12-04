@@ -93,10 +93,10 @@
   transition-duration: 120ms;
 }
 
-/* === 2. NORMAL LIQUID GLASS: DOCK, HERO PILLS/BUTTONS & GALLERY BADGES === */
+/* === 2. NORMAL LIQUID GLASS: DOCK, HERO PILLS/BUTTONS & GALLERY BADGES (GPU-FAST) === */
 .macos-dock-tray {
-  background: color-mix(in oklab, color-mix(in oklab, var(--glass-card) 94%, var(--glass-ink)) 62%, transparent);
-  backdrop-filter: blur(60px) saturate(200%) brightness(1.05);
+  background: color-mix(in oklab, color-mix(in oklab, var(--glass-card) 94%, var(--glass-ink)) 66%, transparent);
+  backdrop-filter: blur(10px) saturate(180%) brightness(1.05);
   border: 0;
   box-shadow:
     inset 0 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 50%, transparent),
@@ -109,13 +109,24 @@
 }
 
 .hero-eyebrow-pill,
-.hero-btn-secondary,
+.hero-btn-secondary {
+  background: color-mix(in oklab, var(--glass-card) 56%, transparent);
+  backdrop-filter: blur(6px) saturate(160%) brightness(1.05);
+  border: 0;
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 52%, transparent),
+    inset -1px -1px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 24%, transparent),
+    inset 0 0 16px color-mix(in oklab, var(--glass-ink-foreground) 10%, transparent),
+    0 0 0 0.5px color-mix(in oklab, var(--glass-ink-foreground) 14%, transparent),
+    0 12px 30px -16px color-mix(in oklab, var(--glass-ink) 75%, transparent);
+}
+
 .gallery-zoom-pill,
 .theme-kv-zoom-pill,
 .gallery-video-duration,
 .gallery-video-play-btn {
-  background: color-mix(in oklab, var(--glass-card) 44%, transparent);
-  backdrop-filter: blur(5px) saturate(180%) brightness(1.06);
+  background: color-mix(in oklab, var(--glass-card) 72%, transparent);
+  backdrop-filter: none;
   border: 0;
   box-shadow:
     inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 52%, transparent),
@@ -160,8 +171,8 @@
 .app-mobile-btn,
 .events-mobile-btn,
 .gallery-mobile-btn {
-  background: color-mix(in oklab, var(--glass-dark-ink) 56%, transparent);
-  backdrop-filter: blur(4px) saturate(180%) brightness(0.68) contrast(1.12);
+  background: color-mix(in oklab, var(--glass-dark-ink) 74%, transparent);
+  backdrop-filter: none;
   border: 0;
   box-shadow:
     inset 1.5px 1.5px 0 -0.5px color-mix(in oklab, var(--glass-ink-foreground) 72%, transparent),
@@ -201,28 +212,18 @@
     0 18px 38px -12px color-mix(in oklab, var(--glass-dark-ink) 94%, transparent);
 }
 
-/* === 4. CHROMIUM SVG EDGE REFRACTION (NORMAL vs DARK LIQUID GLASS) === */
-html.lens .hero-eyebrow-pill,
-html.lens .hero-btn-secondary,
-html.lens .gallery-zoom-pill,
-html.lens .theme-kv-zoom-pill,
-html.lens .gallery-video-duration,
-html.lens .gallery-video-play-btn {
-  backdrop-filter: url(#liquid-lens) blur(0.5px) saturate(185%) brightness(1.06);
+/* === 4. CHROMIUM SVG EDGE REFRACTION (FOCAL DARK LIQUID GLASS ONLY FOR HIGH FPS) === */
+html.lens .island-hidden .dynamic-island-nav,
+html.lens #mobile-menu:not(.open) .menu-card,
+html.lens .dock-sticky-hidden .macos-dock-tray {
+  backdrop-filter: none;
 }
 
-html.lens .macos-dock-tray {
-  backdrop-filter: url(#liquid-lens-bar) blur(10px) saturate(200%) brightness(1.05);
+html.lens .dock-sticky-visible .macos-dock-tray {
+  backdrop-filter: url(#liquid-lens-bar) blur(8px) saturate(185%) brightness(1.05);
 }
 
-html.lens .hero-ios-widget,
-html.lens .island-mobile-btn,
-html.lens #mobile-menu #close-menu,
-html.lens .hero-nav-mobile-btn,
-html.lens .about-nav-mobile-btn,
-html.lens .app-mobile-btn,
-html.lens .events-mobile-btn,
-html.lens .gallery-mobile-btn {
+html.lens .hero-ios-widget {
   backdrop-filter: url(#liquid-lens) blur(0.5px) saturate(185%) brightness(0.66) contrast(1.14);
 }
 
@@ -231,8 +232,8 @@ html.lens .event-part-floating-tag {
   backdrop-filter: url(#liquid-lens) blur(0.5px) saturate(185%) brightness(0.64) contrast(1.14);
 }
 
-html.lens .dynamic-island-nav,
-html.lens #mobile-menu .menu-card {
+html.lens .island-active .dynamic-island-nav,
+html.lens #mobile-menu.open .menu-card {
   backdrop-filter: url(#liquid-lens-bar) blur(0.75px) saturate(185%) brightness(0.68) contrast(1.14);
 }
 

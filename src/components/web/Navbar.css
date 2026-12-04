@@ -34,13 +34,12 @@
   height: 48px;
   padding: 0.3rem 0.5rem 0.3rem 0.85rem;
   border-radius: 9999px;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
   transform-origin: center top;
   /* Authentic Apple iOS 120fps spring animation curve */
   transition:
     transform 0.45s cubic-bezier(0.32, 0.72, 0, 1),
     opacity 0.35s cubic-bezier(0.32, 0.72, 0, 1),
-    filter 0.35s ease,
     box-shadow 0.35s ease;
   pointer-events: auto;
 }
@@ -58,14 +57,12 @@
   transform: translateY(-28px) scale(0.85);
   opacity: 0;
   pointer-events: none;
-  filter: blur(10px);
 }
 
 .island-active .dynamic-island-nav {
   transform: translateY(0) scale(1);
   opacity: 1;
   pointer-events: auto;
-  filter: none;
 }
 
 /* Dynamic Island Left: Logos */
