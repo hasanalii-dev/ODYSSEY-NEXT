@@ -1,9 +1,9 @@
 /* =========================================================
    ODYSSEY 2027 — HERO SECTION
-   - Top navbar: Transparent, without any body/capsule container
-   - Uncurved logos (sharp, no curved borders)
-   - Font Pairing: Instrument Serif (Display) & DM Sans (Body/Sans)
-   - Sleek glassmorphism pill-shaped badge (no dot)
+- Top navbar: Transparent, without any body/capsule container
+- Uncurved logos (sharp, no curved borders)
+- Font Pairing: Instrument Serif (Display) & DM Sans (Body/Sans)
+- Auto-changing carousel + shimmer skeleton loader + full-pass iOS glare
    ========================================================= */
 
 :root {
@@ -20,6 +20,13 @@
   --ody-muted: #94A3B8;
 }
 
+.hero-root,
+.hero-root *,
+.hero-root *::before,
+.hero-root *::after {
+  box-sizing: border-box;
+}
+
 .hero-root {
   position: relative;
   width: 100%;
@@ -32,31 +39,6 @@
   justify-content: space-between;
 }
 
-/* Ambient Radial Glows */
-.hero-glow-teal {
-  position: absolute;
-  top: 8%;
-  right: 6%;
-  width: clamp(400px, 45vw, 700px);
-  height: clamp(400px, 45vw, 700px);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(20, 148, 180, 0.22) 0%, transparent 68%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero-glow-bottom {
-  position: absolute;
-  bottom: 0;
-  left: -5%;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(211, 78, 63, 0.08) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 1;
-}
-
 .hero-noise-overlay {
   position: absolute;
   inset: 0;
@@ -67,7 +49,7 @@
 }
 
 /* =========================================================
-   1. TOP NAVBAR (WITHOUT ANY BODY / CAPSULE CONTAINER)
+1. TOP NAVBAR (WITHOUT ANY BODY / CAPSULE CONTAINER)
    ========================================================= */
 .hero-nav {
   position: relative;
@@ -75,7 +57,7 @@
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 1.75rem 2rem 1rem;
+  padding: 1.5rem 2rem 0.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -84,7 +66,6 @@
   box-shadow: none;
 }
 
-/* Nav Primed & Loaded States */
 .hero-primed .hero-nav {
   opacity: 0;
   transform: translateY(-16px);
@@ -96,7 +77,7 @@
 
 @media (min-width: 1024px) {
   .hero-nav {
-    padding: 2.25rem 3rem 1rem;
+    padding: 2rem 3rem 0.75rem;
   }
 }
 
@@ -108,14 +89,13 @@
   flex-shrink: 1;
 }
 
-/* Uncurved Logo Container */
 .hero-next-box {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 0 !important; /* DONT CURVE LOGOS */
+  border-radius: 0 !important;
   background: transparent;
   border: none;
   flex-shrink: 0;
@@ -130,7 +110,7 @@
 .hero-next-img {
   width: 36px;
   height: 36px;
-  border-radius: 0 !important; /* DONT CURVE LOGOS */
+  border-radius: 0 !important;
   object-fit: contain;
 }
 
@@ -151,7 +131,7 @@
 .hero-nav-wheel {
   width: 26px;
   height: 26px;
-  border-radius: 0 !important; /* DONT CURVE LOGOS */
+  border-radius: 0 !important;
   object-fit: contain;
 }
 
@@ -214,7 +194,6 @@
   align-items: center;
 }
 
-/* Register Button: Simply White with Black Font (Apple iOS Style) */
 .hero-nav-right .island-register-btn {
   display: inline-flex;
   align-items: center;
@@ -282,80 +261,93 @@
   }
 }
 
-.hero-nav-date {
-  display: none;
-}
-
 /* =========================================================
-   2. HERO MAIN CONTAINER & GRID
+2. HERO MAIN CONTAINER & BANNER LAYOUT
    ========================================================= */
 .hero-main-container {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 1400px;
   margin: 0 auto;
-  padding: 2.5rem 2rem 4rem;
+  padding: 1.25rem 0 3rem;
   flex: 1;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
 }
 
 @media (min-width: 1024px) {
   .hero-main-container {
-    padding: 3rem 3rem 4.5rem;
+    padding: 1.5rem 0 3.5rem;
   }
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
-  align-items: center;
+.hero-banner-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
   width: 100%;
 }
 
+/* Desktop: Banner ABOVE Hero Content */
+.hero-banner-stage {
+  order: 1;
+}
+
+.hero-header-row {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
 @media (min-width: 1024px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    gap: 3.5rem;
+  .hero-header-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: 0 3rem;
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1366px) {
-  .hero-main-container {
-    padding: 2rem 3rem 3rem;
-  }
-  .hero-grid {
-    gap: 2.25rem;
-  }
-  .hero-headline {
-    font-size: clamp(3.4rem, 7.2vw, 6.4rem);
-  }
-  .hero-wheel-wrapper {
-    max-width: min(410px, 100%);
-  }
-  .widget-math {
-    right: -10px;
-  }
-}
-
-/* LEFT COLUMN */
 .hero-content-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: 100%;
+  min-width: 0;
 }
 
-/* SLEEK GLASSMORPHISM PILL BADGE WITH OVERHEAD SPECULAR LIGHTING */
+.hero-sub-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-sub-col {
+    align-items: flex-end;
+    text-align: right;
+    padding-bottom: 0.35rem;
+  }
+}
+
+/* SLEEK MICRO GLASS PILL BADGE */
 .hero-eyebrow-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.48rem 1.35rem;
+  gap: 0.45rem;
+  padding: 0.28rem 0.85rem !important;
+  min-height: 0 !important;
   border-radius: 9999px;
-  margin-bottom: 2rem;
+  margin-bottom: 0.95rem;
+  width: fit-content;
+  line-height: 1;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -365,51 +357,50 @@
 }
 
 .hero-loaded .hero-eyebrow-pill {
-  animation: ios-blur-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
-}
-
-.hero-eyebrow-pill:hover {
-  transform: translateY(-1px);
+  animation: ios-blur-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
 }
 
 .hero-eyebrow-text {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #ffffff !important;
+  white-space: nowrap;
+  line-height: 1;
 }
 
 .hero-eyebrow-sep {
   color: rgba(255, 255, 255, 0.45);
-  font-size: 0.8rem;
+  font-size: 0.65rem;
   line-height: 1;
 }
 
 .hero-eyebrow-edition {
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #ffffff !important;
+  white-space: nowrap;
+  line-height: 1;
 }
 
-/* 1-LINE HEADLINE (INSTRUMENT SERIF) — EDITORIAL SCALE */
+/* 1-LINE HEADLINE (INSTRUMENT SERIF) */
 .hero-headline {
   font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(3.8rem, 8.8vw, 8.2rem);
-  line-height: 0.95;
+  font-size: clamp(3.6rem, 7.6vw, 7.2rem);
+  line-height: 0.92;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  margin: 0 0 1.5rem 0;
+  margin: 0;
   display: inline-flex;
   align-items: baseline;
   white-space: nowrap;
-  gap: clamp(0.35rem, 0.75vw, 0.75rem); /* Tight natural spacing between words */
-  width: 100%;
+  gap: clamp(0.35rem, 0.75vw, 0.75rem);
 }
 
 .hero-primed .hero-headline {
@@ -437,13 +428,12 @@
 /* TAGLINE (DM SANS) */
 .hero-tagline {
   font-family: 'DM Sans', sans-serif;
-  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
   font-weight: 500;
   color: #e2e8f0;
   letter-spacing: -0.01em;
-  margin: 0 0 2.25rem 0;
-  line-height: 1.45;
-  max-width: 48ch;
+  margin: 0;
+  line-height: 1.4;
 }
 
 .hero-primed .hero-tagline {
@@ -452,11 +442,11 @@
 }
 
 .hero-loaded .hero-tagline {
-  animation: ios-blur-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.46s forwards;
+  animation: ios-blur-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
 }
 
 /* =========================================================
-   iOS STYLE HERO CTA BUTTON GROUP (SLEEK & COMPACT)
+   iOS STYLE HERO CTA BUTTON GROUP
    ========================================================= */
 .hero-cta-group {
   display: flex;
@@ -471,10 +461,9 @@
 }
 
 .hero-loaded .hero-cta-group {
-  animation: ios-spring-up 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.58s forwards;
+  animation: ios-spring-up 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s forwards;
 }
 
-/* Primary iOS Action Button (Compact, Sleek Pill) */
 .hero-btn-primary,
 .hero-btn-explore {
   position: relative;
@@ -482,7 +471,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0.52rem 1.35rem; /* Smaller sleek sizing */
+  padding: 0.54rem 1.35rem;
   border-radius: 9999px;
   background: #1494B4;
   color: #ffffff;
@@ -527,13 +516,12 @@
   transform: translateX(3px);
 }
 
-/* Secondary iOS Button (Compact Frosted Glass Pill) */
 .hero-btn-secondary {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.52rem 1.25rem;
+  padding: 0.54rem 1.25rem;
   border-radius: 9999px;
   color: #F8FAFC;
   font-family: 'DM Sans', sans-serif;
@@ -552,84 +540,312 @@
 }
 
 /* =========================================================
-   3. RIGHT COLUMN: STEAM WHEEL STAGE + iOS WIDGETS
+3. CLICKABLE BANNER CAROUSEL STAGE + iOS SPRING MOTION
    ========================================================= */
-.hero-wheel-col {
+.hero-banner-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  width: 100%;
 }
 
-.hero-wheel-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 470px;
-  aspect-ratio: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
+@media (min-width: 1024px) {
+  .hero-banner-stage {
+    padding: 0 3rem;
+  }
 }
 
-/* Ambient glow centered directly behind the circular wheel */
-.hero-wheel-ambient {
+.hero-banner-ambient {
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(20, 148, 180, 0.26) 0%, rgba(20, 148, 180, 0.06) 50%, transparent 70%);
+  inset: -2% 4%;
+  border-radius: 32px;
+  background: radial-gradient(ellipse at center,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(20, 148, 180, 0.06) 45%,
+      transparent 75%);
   pointer-events: none;
   z-index: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Wheel Artwork with Load Rotation Animation */
-.hero-wheel-image {
+/* Desktop 14:5 Clickable Curved Banner Link — Pure Apple iOS / tvOS Glass Elevation */
+.hero-banner-link {
   position: relative;
   z-index: 2;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
   display: block;
-  border-radius: 0 !important; /* DONT CURVE LOGOS */
-  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  width: 100%;
+  aspect-ratio: 14 / 5;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #070b12;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 20px 48px -12px rgba(0, 0, 0, 0.75),
+    0 4px 16px -4px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, box-shadow;
+}
+
+/* Full-Pass Optical Specular Glare Layer */
+.hero-banner-link::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 55%;
+  height: 140%;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.04) 35%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.04) 65%,
+      transparent 100%);
+  opacity: 0;
+  transform: translate3d(-140%, 0, 0) skewX(-18deg);
   will-change: transform, opacity;
 }
 
-.hero-wheel-wrapper:hover .hero-wheel-image {
-  transform: scale(1.025);
+.hero-banner-link:hover {
+  transform: translate3d(0, -3px, 0) scale(1.007);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 32px 64px -14px rgba(0, 0, 0, 0.88),
+    0 12px 28px -8px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
 }
 
-/* Primed State before Page Loader completes */
-.hero-primed .hero-wheel-image {
-  opacity: 0;
-  transform: rotate(-180deg) scale(0.72);
+.hero-banner-link:hover::after {
+  animation: banner-glare-sweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* On-load rotation physics triggered when loader finishes */
-.hero-loaded .wheel-animate-load {
-  animation: wheel-entrance-rotate 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
-  transform-origin: center center;
-}
-
-@keyframes wheel-entrance-rotate {
+@keyframes banner-glare-sweep {
   0% {
-    transform: rotate(-180deg) scale(0.72);
     opacity: 0;
-    filter: blur(12px);
+    transform: translate3d(-140%, 0, 0) skewX(-18deg);
   }
-  65% {
-    transform: rotate(12deg) scale(1.025);
+
+  18% {
     opacity: 1;
-    filter: blur(0px);
   }
-  85% {
-    transform: rotate(-3deg) scale(0.995);
+
+  82% {
+    opacity: 1;
   }
+
   100% {
-    transform: rotate(0deg) scale(1);
+    opacity: 0;
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+  }
+}
+
+/* Tactile iOS Press Response */
+.hero-banner-link:active {
+  transform: translate3d(0, -1px, 0) scale(0.993);
+  transition-duration: 0.18s;
+  box-shadow:
+    0 14px 32px -10px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Shimmer Skeleton Loader */
+.hero-banner-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(135deg, #080d15 0%, #0f1926 50%, #080d15 100%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.05) 40%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0.05) 60%,
+      transparent 100%);
+  animation: banner-skeleton-sweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes banner-skeleton-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.hero-carousel-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-banner-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  opacity: 0;
+  transform: scale(1.015);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.hero-banner-image.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.hero-banner-link:hover .hero-banner-image.is-active {
+  transform: scale(1.016);
+}
+
+.hero-banner-link:active .hero-banner-image.is-active {
+  transform: scale(1.004);
+  transition-duration: 0.18s;
+}
+
+/* Manual Prev / Next Navigation Arrows (Clean iOS Frosted Glass) */
+.hero-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 26;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 14, 22, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.8;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.hero-banner-stage:hover .hero-carousel-arrow {
+  opacity: 1;
+}
+
+.hero-carousel-arrow:hover {
+  background: rgba(28, 36, 48, 0.82);
+  border-color: rgba(255, 255, 255, 0.32);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.hero-carousel-arrow:active {
+  transform: translateY(-50%) scale(0.93);
+  transition-duration: 0.15s;
+}
+
+.hero-arrow-prev {
+  left: 46px;
+}
+
+.hero-arrow-next {
+  right: 46px;
+}
+
+@media (min-width: 1024px) {
+  .hero-arrow-prev {
+    left: 62px;
+  }
+
+  .hero-arrow-next {
+    right: 62px;
+  }
+}
+
+/* Pagination Dots */
+.hero-carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: rgba(8, 12, 18, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-carousel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition:
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.hero-carousel-dot:hover {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.hero-carousel-dot.active {
+  width: 20px;
+  background: #ffffff;
+}
+
+.hero-primed .hero-banner-link {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.97);
+}
+
+.hero-loaded .banner-animate-load {
+  animation: hero-banner-entrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+}
+
+@keyframes hero-banner-entrance {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.97);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
     opacity: 1;
-    filter: blur(0px);
   }
 }
 
@@ -638,13 +854,13 @@
    ========================================================= */
 .hero-ios-widget {
   position: absolute;
-  z-index: 10;
+  z-index: 20;
   display: inline-flex;
   align-items: center;
   gap: 11px;
   padding: 8px 15px 8px 10px;
   border-radius: 16px;
-  cursor: pointer;
+  pointer-events: none;
   transition:
     transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
     box-shadow 0.3s ease;
@@ -656,15 +872,6 @@
   transform: scale(0.55) translateY(24px);
 }
 
-.hero-ios-widget:hover {
-  transform: translateY(-4px) scale(1.05);
-}
-
-.hero-ios-widget:active {
-  transform: scale(0.95);
-}
-
-/* Icon Squircle (iOS App Icon Container) */
 .widget-icon-box {
   display: flex;
   align-items: center;
@@ -697,7 +904,6 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-/* Typography Column */
 .widget-text-col {
   display: flex;
   flex-direction: column;
@@ -723,7 +929,6 @@
   line-height: 1.2;
 }
 
-/* Live Status Indicator */
 .widget-indicator {
   width: 5px;
   height: 5px;
@@ -747,86 +952,108 @@
   box-shadow: 0 0 8px rgba(28, 181, 219, 0.95);
 }
 
-/* Ergonomic Balanced Placement Around Wheel (axis-aligned translate3d float for crisp SVG lens) */
+/* Desktop Banner Edge Widget Positions */
 .widget-biomimicry {
-  top: 6%;
-  left: -28px;
+  top: 18px;
+  left: 48px;
 }
 
 .hero-loaded .widget-biomimicry {
   animation:
-    widget-spring-in 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s forwards,
-    widget-float-a 6.5s ease-in-out infinite 1.35s;
+    widget-spring-in 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s forwards,
+    widget-float-a 6.5s ease-in-out infinite 1.3s;
 }
 
 .widget-math {
-  top: 38%;
-  right: -36px;
+  top: 18px;
+  right: 48px;
 }
 
 .hero-loaded .widget-math {
   animation:
-    widget-spring-in 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.66s forwards,
-    widget-float-b 7.5s ease-in-out infinite 1.52s;
+    widget-spring-in 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.58s forwards,
+    widget-float-b 7.5s ease-in-out infinite 1.45s;
 }
 
 .widget-robotics {
-  bottom: 24%;
-  left: -32px; /* Lifted up cleanly to avoid overlapping ODYSSEY */
+  bottom: 18px;
+  left: 48px;
 }
 
 .hero-loaded .widget-robotics {
   animation:
-    widget-spring-in 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.84s forwards,
-    widget-float-c 7s ease-in-out infinite 1.7s;
+    widget-spring-in 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.74s forwards,
+    widget-float-c 7s ease-in-out infinite 1.62s;
 }
 
-/* Entrance Spring Keyframes */
+@media (min-width: 1024px) {
+  .widget-biomimicry {
+    left: 64px;
+  }
+
+  .widget-math {
+    right: 64px;
+  }
+
+  .widget-robotics {
+    left: 64px;
+  }
+}
+
 @keyframes widget-spring-in {
   0% {
     transform: scale(0.55) translateY(24px);
     opacity: 0;
   }
+
   100% {
     transform: scale(1) translateY(0);
     opacity: 1;
   }
 }
 
-/* Smooth GPU Float Animations (axis-aligned so refracted lens rim stays sharp) */
 @keyframes widget-float-a {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
+
   50% {
     transform: translate3d(0, -8px, 0);
   }
 }
 
 @keyframes widget-float-b {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
+
   50% {
     transform: translate3d(0, -9px, 0);
   }
 }
 
 @keyframes widget-float-c {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
+
   50% {
     transform: translate3d(0, -7px, 0);
   }
 }
 
-/* iOS Fade Up & Spring Entrance Animations */
 @keyframes ios-blur-fade-up {
   0% {
     opacity: 0;
     transform: translateY(28px) scale(0.98);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -838,6 +1065,7 @@
     opacity: 0;
     transform: translateY(-16px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -849,6 +1077,7 @@
     opacity: 0;
     transform: translateY(22px) scale(0.94);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -856,25 +1085,28 @@
 }
 
 /* =========================================================
-   4. RESPONSIVE BREAKPOINTS
+4. RESPONSIVE BREAKPOINTS
+   Mobile: Hero Content ABOVE Curved 16:9 Cropped Banner Carousel
    ========================================================= */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .hero-root {
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
   .hero-nav {
-    padding: 1rem 1rem 0.5rem;
+    padding: 0.95rem 1.15rem 0.65rem;
   }
 
   .hero-nav-left {
     gap: 0.5rem;
   }
 
-  .hero-next-box {
+  .hero-next-box,
+  .hero-next-img {
     width: 28px;
     height: 28px;
     flex-shrink: 0;
-  }
-
-  .hero-next-img {
-    height: 28px;
   }
 
   .hero-nav-divider {
@@ -899,7 +1131,6 @@
     white-space: nowrap;
   }
 
-  /* Hide the top navbar Register button on mobile to avoid overlapping */
   .hero-nav-right .island-register-btn {
     display: none;
   }
@@ -909,62 +1140,155 @@
   }
 
   .hero-main-container {
-    padding: 2rem 1rem 3rem;
+    padding: 1.35rem 0 2.35rem;
+    flex: initial;
+    justify-content: flex-start;
   }
 
+  .hero-banner-layout {
+    gap: 1.5rem;
+  }
+
+  /* Hero Content ABOVE Curved Mobile Banner */
+  .hero-header-row {
+    order: 1;
+    padding: 0 1.15rem;
+    gap: 0.85rem;
+  }
+
+  .hero-banner-stage {
+    order: 2;
+    max-width: 100%;
+    padding: 0 1.15rem;
+    margin: 0;
+  }
+
+  /* 16:9 Curved Mobile Banner Card — expanded slides crop cleanly to match card ratio */
+  .hero-banner-link {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .hero-banner-image {
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  /* Compact Mobile Arrows */
+  .hero-carousel-arrow {
+    width: 28px;
+    height: 28px;
+    font-size: 0.78rem;
+  }
+
+  .hero-arrow-prev {
+    left: 26px;
+  }
+
+  .hero-arrow-next {
+    right: 26px;
+  }
+
+  .hero-carousel-dots {
+    bottom: 8px;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .hero-carousel-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .hero-carousel-dot.active {
+    width: 15px;
+  }
+
+  /* Razor-thin Micro Pill on Mobile */
   .hero-eyebrow-pill {
-    padding: 0.4rem 1rem;
-    margin-bottom: 1.5rem;
+    padding: 0.2rem 0.56rem !important;
+    gap: 0.3rem;
+    margin-bottom: 0.7rem;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: nowrap;
   }
 
   .hero-eyebrow-text,
   .hero-eyebrow-edition {
-    font-size: 0.7rem;
+    font-size: 0.48rem;
+    letter-spacing: 0.06em;
   }
 
+  .hero-eyebrow-sep {
+    font-size: 0.52rem;
+  }
+
+  /* Commanding 1-Line Mobile Headline */
   .hero-headline {
-    font-size: clamp(1.95rem, 9.6vw, 3.8rem);
+    font-size: clamp(2.85rem, 13.8vw, 4.4rem);
+    gap: 0.45rem;
+    line-height: 0.9;
     white-space: nowrap;
   }
 
-  .hero-wheel-wrapper {
-    max-width: 340px;
-    padding: 1rem;
+  .hero-sub-col {
+    gap: 1rem;
   }
 
+  .hero-tagline {
+    font-size: 0.96rem;
+    line-height: 1.4;
+  }
+
+  .hero-cta-group {
+    gap: 0.65rem;
+  }
+
+  /* Compact Corner-Tucked Widgets inside the curved banner */
   .hero-ios-widget {
-    padding: 6px 11px 6px 8px;
-    gap: 8px;
-    border-radius: 12px;
+    padding: 4px 8px 4px 6px;
+    gap: 5px;
+    border-radius: 9px;
   }
 
   .widget-icon-box {
-    width: 26px;
-    height: 26px;
-    font-size: 0.85rem;
-    border-radius: 8px;
+    width: 20px;
+    height: 20px;
+    font-size: 0.72rem;
+    border-radius: 6px;
   }
 
   .widget-title {
-    font-size: 0.66rem;
+    font-size: 0.54rem;
+    letter-spacing: 0.06em;
   }
 
   .widget-subtitle {
     display: none;
   }
 
+  .widget-indicator {
+    width: 4px;
+    height: 4px;
+    margin-left: 2px;
+  }
+
   .widget-biomimicry {
-    left: -8px;
-    top: 2%;
+    top: 10px;
+    left: 28px;
   }
 
   .widget-math {
-    right: -10px;
-    top: 40%;
+    top: 10px;
+    right: 28px;
+    left: auto;
   }
 
   .widget-robotics {
-    left: -8px;
-    bottom: 22%;
+    bottom: 10px;
+    left: 28px;
   }
 }

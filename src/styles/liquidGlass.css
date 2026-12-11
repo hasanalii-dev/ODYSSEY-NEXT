@@ -243,3 +243,55 @@ html.lens .welcome-outro-badge,
 html.lens .event-flow-caption {
   backdrop-filter: url(#liquid-lens-bar) blur(0.75px) saturate(185%) brightness(0.64) contrast(1.14);
 }
+
+/* === 5. RESPONSIVE COMPACT PILLS (PREVENT OVER-WIDE PILLS ON MOBILE SCREENS) === */
+@media (max-width: 640px) {
+  .hero-eyebrow-pill,
+  .sponsor-eyebrow-pill,
+  .philosophy-eyebrow,
+  .overview-eyebrow-pill,
+  .highlights-count-pill,
+  .overview-part-pill,
+  .participation-eyebrow,
+  .campuses-eyebrow-pill,
+  .theme-kv-eyebrow,
+  .about-hero-badge-pill,
+  .about-overview-pill,
+  .the-big-fix-badge-pill,
+  .event-parts-pill,
+  .welcome-outro-pill,
+  .events-eyebrow-pill,
+  .event-flow-pill,
+  .gallery-eyebrow-pill,
+  .app-eyebrow-pill {
+    width: fit-content;
+    max-width: calc(100vw - 2.25rem);
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    padding: 0.3rem 0.78rem !important;
+    gap: 0.38rem !important;
+  }
+
+  .sponsor-eyebrow-text,
+  .philosophy-eyebrow-text,
+  .overview-eyebrow-text,
+  .highlights-count-pill,
+  .overview-part-label,
+  .participation-eyebrow-text,
+  .campuses-eyebrow-pill span,
+  .theme-kv-eyebrow span,
+  .about-hero-badge-text,
+  .about-overview-pill span,
+  .the-big-fix-badge-text,
+  .event-parts-pill span,
+  .welcome-outro-pill span,
+  .events-eyebrow-pill span,
+  .event-flow-pill span,
+  .gallery-eyebrow-pill span,
+  .app-eyebrow-pill span {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.08em !important;
+    line-height: 1.25;
+  }
+}

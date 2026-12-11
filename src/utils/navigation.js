@@ -70,15 +70,32 @@ export const navigateTo = (target) => {
     return;
   }
 
-  // Target is a clean path: '/', '/about', '/events'
-  const cleanPath = target === '/' ? '/' : target.replace(/\/+$/, '');
+  // Target is a clean path (optionally with hash anchor, e.g. '/register#application-form')
+  const [rawPath, rawHash] = target.split('#');
+  const cleanPath = !rawPath || rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
+  const nextHash = rawHash ? `#${rawHash}` : '';
+  const nextUrl = `${cleanPath}${nextHash}`;
 
-  if (window.location.pathname !== cleanPath || window.location.hash) {
-    window.history.pushState({}, '', cleanPath);
+  if (window.location.pathname !== cleanPath || window.location.hash !== nextHash) {
+    window.history.pushState({}, '', nextUrl);
     window.dispatchEvent(new PopStateEvent('popstate'));
   }
 
-  // Always reset scroll to the top of the newly mounted page
+  // If navigating with a target section hash, scroll straight there; otherwise reset to top
+  if (nextHash) {
+    setTimeout(() => {
+      const el = document.querySelector(nextHash);
+      if (el) {
+        if (lenis) {
+          lenis.scrollTo(el, { offset: -40, duration: 0.9 });
+        } else {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }, 90);
+    return;
+  }
+
   if (lenis) {
     lenis.scrollTo(0, { immediate: true });
   } else {

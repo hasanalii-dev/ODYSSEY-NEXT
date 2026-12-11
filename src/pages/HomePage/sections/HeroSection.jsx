@@ -1,9 +1,99 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { FractalGlassBg } from './FractalGlassBg';
 import { navigateTo } from '../../../utils/navigation';
 import './HeroSection.css';
 
+const BANNER_SLIDES = [
+  {
+    id: 'slide-1',
+    src: 'https://res.cloudinary.com/poxpgjmw/image/upload/v1796987147/The_Big_Fix_Is_On_Odyssey_Banner_wac1ie.png',
+    alt: 'Odyssey 2027 — The Big Fix Is On',
+  },
+  {
+    id: 'slide-2',
+    src: 'https://res.cloudinary.com/poxpgjmw/image/upload/v1796987147/Six_Steps_Odyssey_Infographic_hdr8vv.png',
+    alt: 'Odyssey 2027 — Six Steps Innovation Process',
+  },
+  {
+    id: 'slide-3',
+    src: 'https://res.cloudinary.com/poxpgjmw/image/upload/v1796987146/Next_Odyssey_Innovation_Challenge_Banner_cqwahd.png',
+    alt: 'Odyssey 2027 — Next Odyssey Innovation Challenge',
+  },
+  {
+    id: 'slide-4',
+    src: 'https://res.cloudinary.com/poxpgjmw/image/upload/v1796987506/Next_School_Odyssey_Promotional_Banner_wdhokp.png',
+    alt: 'Odyssey 2027 — Next School Odyssey Registration',
+  },
+];
+
 export const HeroSection = ({ isLoaded = false, onOpenMenu }) => {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [loadedSlides, setLoadedSlides] = useState({});
+  const touchStartX = useRef(null);
+  const imgRefs = useRef([]);
+
+  // Check if any cached images are already complete on mount
+  useEffect(() => {
+    const initialLoaded = {};
+    imgRefs.current.forEach((imgEl, idx) => {
+      if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+        initialLoaded[idx] = true;
+      }
+    });
+    if (Object.keys(initialLoaded).length > 0) {
+      setLoadedSlides((prev) => ({ ...prev, ...initialLoaded }));
+    }
+  }, []);
+
+  // Auto-change slides every 4.5s (resets on manual interaction)
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % BANNER_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [isPaused, activeSlide]);
+
+  const markSlideLoaded = (idx) => {
+    setLoadedSlides((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+  };
+
+  const goToPrevSlide = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    setActiveSlide((prev) => (prev - 1 + BANNER_SLIDES.length) % BANNER_SLIDES.length);
+  };
+
+  const goToNextSlide = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    setActiveSlide((prev) => (prev + 1) % BANNER_SLIDES.length);
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(deltaX) > 40) {
+      if (deltaX < 0) {
+        goToNextSlide();
+      } else {
+        goToPrevSlide();
+      }
+    }
+    touchStartX.current = null;
+  };
+
+  const isActiveSlideLoaded = Boolean(loadedSlides[activeSlide]);
+
   return (
     <header className={`hero-root ${isLoaded ? 'hero-loaded' : 'hero-primed'}`} id="hero">
       {/* Fractal Fluted Glass Refraction Background (FluxEdit style) */}
@@ -112,93 +202,181 @@ export const HeroSection = ({ isLoaded = false, onOpenMenu }) => {
       </nav>
 
       {/* =========================================================
-          2. HERO CONTENT GRID
-          Left: Sleek Glass Pill, 1-line Headline, Tagline, CTA Group
-          Right: Large STEAM Wheel + Spec Tags
+          2. HERO CONTENT + CLICKABLE BANNER CAROUSEL
+          Desktop: 14:5 Banner ABOVE Hero Content
+          Mobile: Hero Content ABOVE Curved 16:9 Banner
           ========================================================= */}
       <div className="hero-main-container">
-        <div className="hero-grid">
-          {/* LEFT COLUMN: Content */}
-          <div className="hero-content-col">
-            {/* Sleek Liquid Glass Pill Badge (No Dot) */}
-            <div className="hero-eyebrow-pill liquid-glass-dark">
-              <span className="hero-eyebrow-text">A NEXT SCHOOL INITIATIVE</span>
-              <span className="hero-eyebrow-sep" aria-hidden="true">&bull;</span>
-              <span className="hero-eyebrow-edition">ODYSSEY 2027</span>
+        <div className="hero-banner-layout">
+          {/* CLICKABLE BANNER CAROUSEL + SKELETON + ARROWS + iOS WIDGETS */}
+          <div
+            className="hero-banner-stage"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <div className="hero-banner-ambient" aria-hidden="true" />
+
+            {/* Clickable Banner -> Event Registration Form */}
+            <a
+              href="/register#application-form"
+              className={`hero-banner-link press ${isLoaded ? 'banner-animate-load' : ''}`}
+              aria-label="Open Odyssey 2027 Event Registration Form"
+              title="Click to register for Odyssey 2027"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('/register#application-form');
+              }}
+            >
+              {/* Shimmer Skeleton Loader shown until active slide finishes loading */}
+              {!isActiveSlideLoaded && (
+                <div className="hero-banner-skeleton" aria-hidden="true">
+                  <div className="hero-skeleton-shimmer" />
+                </div>
+              )}
+
+              <div className="hero-carousel-slides">
+                {BANNER_SLIDES.map((slide, idx) => {
+                  const isCurrent = idx === activeSlide;
+                  const isReady = Boolean(loadedSlides[idx]);
+                  return (
+                    <img
+                      key={slide.id}
+                      ref={(el) => {
+                        imgRefs.current[idx] = el;
+                      }}
+                      src={slide.src}
+                      alt={slide.alt}
+                      onLoad={() => markSlideLoaded(idx)}
+                      onError={() => markSlideLoaded(idx)}
+                      className={`hero-banner-image ${isCurrent && isReady ? 'is-active' : ''
+                        }`}
+                      loading={idx === 0 ? 'eager' : 'eager'}
+                    />
+                  );
+                })}
+              </div>
+            </a>
+
+            {/* Manual Navigation Arrows (Prev / Next) */}
+            <button
+              type="button"
+              onClick={goToPrevSlide}
+              className="hero-carousel-arrow hero-arrow-prev liquid-glass-dark press"
+              aria-label="Previous banner slide"
+              title="Previous slide"
+            >
+              <i className="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+
+            <button
+              type="button"
+              onClick={goToNextSlide}
+              className="hero-carousel-arrow hero-arrow-next liquid-glass-dark press"
+              aria-label="Next banner slide"
+              title="Next slide"
+            >
+              <i className="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+
+            {/* Pagination Dots */}
+            <div className="hero-carousel-dots" role="tablist" aria-label="Banner slides">
+              {BANNER_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeSlide}
+                  aria-label={`Slide ${idx + 1}`}
+                  className={`hero-carousel-dot ${idx === activeSlide ? 'active' : ''}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setActiveSlide(idx);
+                  }}
+                />
+              ))}
             </div>
 
-            {/* 1-Line Bold Headline (Tightened Spacing) */}
-            <h1 className="hero-headline">
-              <span className="hero-hl-white">THE</span>
-              <span className="hero-hl-teal">BIG</span>
-              <span className="hero-hl-white">FIX.</span>
-            </h1>
+            {/* iOS Widget 1: Biomimicry (Top-Left) */}
+            <div className="hero-ios-widget widget-biomimicry liquid-glass-dark press">
+              <div className="widget-icon-box box-biomimicry">
+                <i className="bi bi-flower1" aria-hidden="true"></i>
+              </div>
+              <div className="widget-text-col">
+                <span className="widget-title">BIOMIMICRY</span>
+                <span className="widget-subtitle">Nature Inspired</span>
+              </div>
+              <div className="widget-indicator ind-biomimicry" />
+            </div>
 
-            {/* Sub-heading / Tagline */}
-            <p className="hero-tagline">
-              The Big Fix. Big Problems. Bold Solutions.
-            </p>
+            {/* iOS Widget 2: Math (Middle-Right) */}
+            <div className="hero-ios-widget widget-math liquid-glass-dark press">
+              <div className="widget-icon-box box-math">
+                <i className="bi bi-infinity" aria-hidden="true"></i>
+              </div>
+              <div className="widget-text-col">
+                <span className="widget-title">MATHEMATICS</span>
+                <span className="widget-subtitle">Core Patterns</span>
+              </div>
+              <div className="widget-indicator ind-math" />
+            </div>
 
-            {/* iOS Style CTA Button Group */}
-            <div className="hero-cta-group">
-              <a href="#theme-story" className="hero-btn-primary">
-                <span>Explore The Theme</span>
-                <i className="bi bi-arrow-right hero-btn-arrow" aria-hidden="true"></i>
-              </a>
-
-              <a href="#highlights" className="hero-btn-secondary liquid-glass-dark press">
-                <span>View Exhibits</span>
-              </a>
+            {/* iOS Widget 3: Robotics (Bottom-Left) */}
+            <div className="hero-ios-widget widget-robotics liquid-glass-dark press">
+              <div className="widget-icon-box box-robotics">
+                <i className="bi bi-cpu" aria-hidden="true"></i>
+              </div>
+              <div className="widget-text-col">
+                <span className="widget-title">ROBOTICS</span>
+                <span className="widget-subtitle">Autonomous Tech</span>
+              </div>
+              <div className="widget-indicator ind-robotics" />
             </div>
           </div>
 
-          {/* RIGHT COLUMN: STEAM Wheel Artwork + iOS Dynamic Widgets */}
-          <div className="hero-wheel-col">
-            <div className="hero-wheel-wrapper">
-              {/* Crisp structural orbital rings behind the wheel */}
-              <div className="hero-wheel-ambient" aria-hidden="true" />
-
-              {/* Complete Odyssey STEAM wheel artwork with load rotation animation */}
-              <img
-                src="/img/odessey-logo2.png"
-                alt="Odyssey 2027 STEAM"
-                className={`hero-wheel-image ${isLoaded ? 'wheel-animate-load' : ''}`}
-              />
-
-              {/* iOS Widget 1: Biomimicry (Top-Left) */}
-              <div className="hero-ios-widget widget-biomimicry liquid-glass-dark press">
-                <div className="widget-icon-box box-biomimicry">
-                  <i className="bi bi-flower1" aria-hidden="true"></i>
-                </div>
-                <div className="widget-text-col">
-                  <span className="widget-title">BIOMIMICRY</span>
-                  <span className="widget-subtitle">Nature Inspired</span>
-                </div>
-                <div className="widget-indicator ind-biomimicry" />
+          {/* HERO CONTENT (Original Copy & CTAs Untouched) */}
+          <div className="hero-header-row">
+            <div className="hero-content-col">
+              {/* Sleek Micro Glass Pill Badge */}
+              <div className="hero-eyebrow-pill liquid-glass-dark">
+                <span className="hero-eyebrow-text">A NEXT SCHOOL INITIATIVE</span>
+                <span className="hero-eyebrow-sep" aria-hidden="true">&bull;</span>
+                <span className="hero-eyebrow-edition">ODYSSEY 2027</span>
               </div>
 
-              {/* iOS Widget 2: Math (Middle-Right) */}
-              <div className="hero-ios-widget widget-math liquid-glass-dark press">
-                <div className="widget-icon-box box-math">
-                  <i className="bi bi-infinity" aria-hidden="true"></i>
-                </div>
-                <div className="widget-text-col">
-                  <span className="widget-title">MATHEMATICS</span>
-                  <span className="widget-subtitle">Core Patterns</span>
-                </div>
-                <div className="widget-indicator ind-math" />
-              </div>
+              {/* 1-Line Bold Headline */}
+              <h1 className="hero-headline">
+                <span className="hero-hl-white">THE</span>
+                <span className="hero-hl-teal">BIG</span>
+                <span className="hero-hl-white">FIX.</span>
+              </h1>
+            </div>
 
-              {/* iOS Widget 3: Robotics (Bottom-Left) */}
-              <div className="hero-ios-widget widget-robotics liquid-glass-dark press">
-                <div className="widget-icon-box box-robotics">
-                  <i className="bi bi-cpu" aria-hidden="true"></i>
-                </div>
-                <div className="widget-text-col">
-                  <span className="widget-title">ROBOTICS</span>
-                  <span className="widget-subtitle">Autonomous Tech</span>
-                </div>
-                <div className="widget-indicator ind-robotics" />
+            <div className="hero-sub-col">
+              {/* Sub-heading / Tagline */}
+              <p className="hero-tagline">
+                The Big Fix. Big Problems. Bold Solutions.
+              </p>
+
+              {/* iOS Style CTA Button Group */}
+              <div className="hero-cta-group">
+                <a href="#theme-story" className="hero-btn-primary">
+                  <span>Explore The Theme</span>
+                  <i className="bi bi-arrow-right hero-btn-arrow" aria-hidden="true"></i>
+                </a>
+
+                <a
+                  href="/register"
+                  className="hero-btn-secondary liquid-glass-dark press"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo('/register');
+                  }}
+                >
+                  <span>Register Now</span>
+                </a>
               </div>
             </div>
           </div>

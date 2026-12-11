@@ -69,7 +69,7 @@ function App() {
             window.scrollTo(0, 0);
           }
         }
-      } else {
+      } else if (!hash) {
         if (lenis) {
           lenis.scrollTo(0, { immediate: true });
         } else {

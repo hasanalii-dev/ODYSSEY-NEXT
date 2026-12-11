@@ -15,10 +15,10 @@ export const MobileMenu = ({ isOpen, onClose }) => {
           <i className="bi bi-chevron-down"></i>
         </button>
 
-        <div className="flex flex-col items-center gap-7 text-center">
+        <div className="flex flex-col items-center gap-5 text-center">
           <span
-            className="menu-item text-xs text-slate-400 font-mono uppercase tracking-widest mb-1"
-            style={{ transitionDelay: '0.1s' }}
+            className="menu-item text-[11px] text-slate-400 font-mono uppercase tracking-widest mb-1"
+            style={{ transitionDelay: '0.02s' }}
           >
             Odyssey 2027 &bull; The Big Fix
           </span>
@@ -30,8 +30,8 @@ export const MobileMenu = ({ isOpen, onClose }) => {
               onClose();
               navigateTo('/');
             }}
-            className="menu-item text-3xl md:text-4xl font-display font-bold text-white hover:text-slate-300 transition-colors"
-            style={{ transitionDelay: '0.12s' }}
+            className="menu-item text-2xl md:text-3xl font-display font-bold text-white hover:text-slate-300 transition-colors"
+            style={{ transitionDelay: '0.04s' }}
           >
             Home
           </a>
@@ -43,8 +43,8 @@ export const MobileMenu = ({ isOpen, onClose }) => {
               onClose();
               navigateTo('/about');
             }}
-            className="menu-item text-3xl md:text-4xl font-display font-bold text-white hover:text-slate-300 transition-colors"
-            style={{ transitionDelay: '0.18s' }}
+            className="menu-item text-2xl md:text-3xl font-display font-bold text-white hover:text-slate-300 transition-colors"
+            style={{ transitionDelay: '0.06s' }}
           >
             About
           </a>
@@ -56,8 +56,8 @@ export const MobileMenu = ({ isOpen, onClose }) => {
               onClose();
               navigateTo('/events');
             }}
-            className="menu-item text-3xl md:text-4xl font-display font-bold text-white hover:text-slate-300 transition-colors"
-            style={{ transitionDelay: '0.24s' }}
+            className="menu-item text-2xl md:text-3xl font-display font-bold text-white hover:text-slate-300 transition-colors"
+            style={{ transitionDelay: '0.08s' }}
           >
             Events
           </a>
@@ -69,8 +69,8 @@ export const MobileMenu = ({ isOpen, onClose }) => {
               onClose();
               navigateTo('/gallery');
             }}
-            className="menu-item text-3xl md:text-4xl font-display font-bold text-white hover:text-slate-300 transition-colors"
-            style={{ transitionDelay: '0.3s' }}
+            className="menu-item text-2xl md:text-3xl font-display font-bold text-white hover:text-slate-300 transition-colors"
+            style={{ transitionDelay: '0.1s' }}
           >
             Gallery
           </a>
@@ -82,15 +82,15 @@ export const MobileMenu = ({ isOpen, onClose }) => {
               onClose();
               navigateTo('/register');
             }}
-            className="menu-item text-3xl md:text-4xl font-display font-bold text-white hover:text-slate-300 transition-colors"
-            style={{ transitionDelay: '0.36s' }}
+            className="menu-item text-2xl md:text-3xl font-display font-bold text-white hover:text-slate-300 transition-colors"
+            style={{ transitionDelay: '0.12s' }}
           >
             Register
           </a>
 
           <div
-            className="menu-item mt-6 flex flex-col items-center gap-2"
-            style={{ transitionDelay: '0.45s' }}
+            className="menu-item mt-3 flex flex-col items-center gap-2"
+            style={{ transitionDelay: '0.14s' }}
           >
             <span className="text-white/40 text-[10px] uppercase tracking-widest font-mono">Organized By</span>
             <img

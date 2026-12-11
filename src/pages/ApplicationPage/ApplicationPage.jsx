@@ -9,8 +9,18 @@ import {
 import './ApplicationPage.css';
 
 export const ApplicationPage = ({ onOpenMenu }) => {
-  // Ensure page starts at top upon mount
+  // Scroll to target anchor (e.g. #application-form) if provided, else top on mount
   useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const timer = setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+      return () => clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
   }, []);
 
