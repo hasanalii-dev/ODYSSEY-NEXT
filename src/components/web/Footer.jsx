@@ -98,7 +98,7 @@ export const Footer = () => {
             {/* Social Links Pill Row (TRUE DARK LIQUID GLASS) */}
             <div className="footer-social-row">
               <a
-                href="https://www.instagram.com/p/DUkRzr3iLyx/?img_index=13"
+                href="https://www.instagram.com/odyssey2026_?dmpr=dDZlejVhbW84YTRh"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-social-btn liquid-glass-dark press"
